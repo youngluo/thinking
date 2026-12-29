@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <!-- Airy Google cool-white daylight canvas (identical to 2.35:1 Chrome banner) -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="56%" stop-color="#F8FAFE" />
+      <stop offset="100%" stop-color="#F2F6FE" />
+    </linearGradient>
+
+    <!-- Subtle dot grid pattern -->
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#94A3B8" fill-opacity="0.20" />
+    </pattern>
+
+    <linearGradient id="gridFade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.35" />
+    </linearGradient>
+
+    <mask id="gridMask">
+      <rect width="1000" height="1000" fill="url(#gridFade)" />
+    </mask>
+
+    <!-- Soft chip shadow -->
+    <filter id="chipShadow" x="-16%" y="-25%" width="132%" height="175%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur" />
+      <feOffset in="blur" dx="0" dy="4" result="offsetBlur" />
+      <feColorMatrix in="offsetBlur" type="matrix"
+        values="0 0 0 0 0.11   0 0 0 0 0.15   0 0 0 0 0.28   0 0 0 0.08 0" result="shadow" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 1. Background -->
+  <rect width="1000" height="1000" fill="url(#bgGrad)" />
+  <rect width="1000" height="1000" fill="url(#dotGrid)" mask="url(#gridMask)" />
+
+  <!-- 2. Exact #editorialColumn from 2.35:1 Chrome banner, scaled 1.40x and optically centered -->
+  <g id="editorialColumn" transform="translate(101, 232) scale(1.40) translate(-84, -174)">
+    <!-- Category pill badge (Google-blue tinted Chrome identity) -->
+    <g transform="translate(84, 174)">
+      <rect x="0" y="0" width="372" height="44" rx="22" fill="#EEF3FE" stroke="#D2E3FC" stroke-width="1.4" />
+      <circle cx="24" cy="22" r="5.5" fill="#4285F4" />
+      <circle cx="39" cy="22" r="5.5" fill="#34A853" />
+      <circle cx="54" cy="22" r="5.5" fill="#FBBC05" />
+      <circle cx="69" cy="22" r="5.5" fill="#EA4335" />
+      <text x="88" y="28" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="17" font-weight="600" letter-spacing="1.4" fill="#1E293B">CHROME · RENDERINGNG</text>
+    </g>
+
+    <!-- Main 2-line Chinese Title -->
+    <text x="84" y="324" font-family="-apple-system, 'SF Pro Display', 'PingFang SC', sans-serif" font-size="80" font-weight="700" fill="#141A2E"><tspan font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-weight="700" letter-spacing="-1.9">Chrome</tspan><tspan dx="16" font-family="'PingFang SC', -apple-system, sans-serif" font-weight="600" letter-spacing="0.5">浏览器</tspan></text>
+    <text x="84" y="426" font-family="'PingFang SC', -apple-system, sans-serif" font-size="80" font-weight="600" fill="#141A2E" letter-spacing="0.5">渲染机制</text>
+
+    <!-- Multi-process architecture pill strip -->
+    <g transform="translate(84, 502)">
+      <!-- Browser -->
+      <g filter="url(#chipShadow)">
+        <rect x="0" y="0" width="136" height="52" rx="14" fill="#FFFFFF" stroke="#DCE5FA" stroke-width="1.5" />
+      </g>
+      <circle cx="22" cy="26" r="6" fill="#4285F4" />
+      <text x="38" y="33" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="20" font-weight="600" fill="#1E293B">Browser</text>
+
+      <!-- Network -->
+      <g transform="translate(152, 0)">
+        <g filter="url(#chipShadow)">
+          <rect x="0" y="0" width="138" height="52" rx="14" fill="#FFFFFF" stroke="#D1FAE5" stroke-width="1.5" />
+        </g>
+        <circle cx="22" cy="26" r="6" fill="#34A853" />
+        <text x="38" y="33" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="20" font-weight="600" fill="#1E293B">Network</text>
+      </g>
+
+      <!-- Renderer -->
+      <g transform="translate(306, 0)">
+        <g filter="url(#chipShadow)">
+          <rect x="0" y="0" width="146" height="52" rx="14" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5" />
+        </g>
+        <circle cx="22" cy="26" r="6" fill="#F59E0B" />
+        <text x="38" y="33" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="20" font-weight="600" fill="#1E293B">Renderer</text>
+      </g>
+
+      <!-- GPU -->
+      <g transform="translate(468, 0)">
+        <g filter="url(#chipShadow)">
+          <rect x="0" y="0" width="102" height="52" rx="14" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5" />
+        </g>
+        <circle cx="22" cy="26" r="6" fill="#EA4335" />
+        <text x="38" y="33" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="20" font-weight="600" fill="#1E293B">GPU</text>
+      </g>
+    </g>
+  </g>
+</svg>

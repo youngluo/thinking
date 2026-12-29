@@ -1,0 +1,7 @@
+<g stroke="#136EAE" stroke-width="2.5" stroke-linecap="round">
+  <rect x="-124" y="-68" width="104" height="136" rx="8" fill="#F0F8FF"/>
+  <path d="M-110 -46h44 M-96 -26h62 M-96 -6h40 M-96 14h50 M-110 34h22" stroke-width="6"/>
+  <path d="M-5 0h28m-8 -9 9 9 -9 9 M81 -40v36H48v40 M81 -4h33v40" fill="none"/>
+  <circle cx="81" cy="-40" r="13" fill="#136EAE"/>
+  <g fill="#CCE6FF"><circle cx="48" cy="36" r="12"/><circle cx="114" cy="36" r="12"/></g>
+</g>

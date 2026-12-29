@@ -1,0 +1,483 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 766" width="1800" height="766">
+  <defs>
+    <!-- Airy Google cool-white daylight canvas (Chrome personality, no blotchy glows) -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="56%" stop-color="#F8FAFE" />
+      <stop offset="100%" stop-color="#F2F6FE" />
+    </linearGradient>
+
+    <!-- Subtle dot grid pattern -->
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#94A3B8" fill-opacity="0.22" />
+    </pattern>
+
+    <linearGradient id="gridFade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.35" />
+    </linearGradient>
+
+    <mask id="gridMask">
+      <rect width="1800" height="766" fill="url(#gridFade)" />
+    </mask>
+
+    <!-- Soft shadows -->
+    <filter id="chipShadow" x="-16%" y="-25%" width="132%" height="175%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur" />
+      <feOffset in="blur" dx="0" dy="4" result="offsetBlur" />
+      <feColorMatrix in="offsetBlur" type="matrix"
+        values="0 0 0 0 0.11   0 0 0 0 0.15   0 0 0 0 0.28   0 0 0 0.08 0" result="shadow" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="badgeShadow" x="-10%" y="-25%" width="120%" height="175%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur" />
+      <feOffset in="blur" dx="0" dy="5" result="offsetBlur" />
+      <feColorMatrix in="offsetBlur" type="matrix"
+        values="0 0 0 0 0.11   0 0 0 0 0.15   0 0 0 0 0.28   0 0 0 0.085 0" result="shadow" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Crisp frosted white planes -->
+    <linearGradient id="planeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.99" />
+      <stop offset="100%" stop-color="#F7F9FE" stop-opacity="0.95" />
+    </linearGradient>
+
+    <linearGradient id="heroCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4285F4" />
+      <stop offset="58%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+
+    <linearGradient id="liftedTileGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#FB923C" />
+    </linearGradient>
+
+    <!-- Reusable rounded plane shape & soft isometric shadow filters -->
+    <rect id="isoSlab" x="-145" y="-90" width="290" height="180" rx="14" ry="14" />
+
+    <filter id="softIsoShadow" x="-30%" y="-40%" width="160%" height="200%">
+      <feGaussianBlur stdDeviation="10" />
+    </filter>
+
+    <filter id="liftedShadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+
+    <!-- Cool Google slate-blue glass rim (sharper mobile silhouette) -->
+    <linearGradient id="glassEdgeNeutral" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#CDD7EB" />
+      <stop offset="50%" stop-color="#A5B4D4" />
+      <stop offset="100%" stop-color="#CDD7EB" />
+    </linearGradient>
+
+    <!-- Reusable clip path for planes -->
+    <clipPath id="planeClip">
+      <rect x="-145" y="-90" width="290" height="180" rx="14" ry="14" />
+    </clipPath>
+  </defs>
+
+  <!-- 1. Background (clean Google cool-white daylight canvas) -->
+  <rect width="1800" height="766" fill="url(#bgGrad)" />
+  <rect width="1800" height="766" fill="url(#dotGrid)" mask="url(#gridMask)" />
+
+  <!-- 2. Left Editorial Column -->
+  <g id="editorialColumn">
+    <!-- Category pill badge (Google-blue tinted Chrome identity) -->
+    <g transform="translate(84, 174)">
+      <rect x="0" y="0" width="372" height="44" rx="22" fill="#EEF3FE" stroke="#D2E3FC" stroke-width="1.4" />
+      <!-- 4-dot Chrome motif -->
+      <circle cx="24" cy="22" r="5.5" fill="#4285F4" />
+      <circle cx="39" cy="22" r="5.5" fill="#34A853" />
+      <circle cx="54" cy="22" r="5.5" fill="#FBBC05" />
+      <circle cx="69" cy="22" r="5.5" fill="#EA4335" />
+      <text x="88" y="28" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="17" font-weight="600" letter-spacing="1.4" fill="#1E293B">CHROME · RENDERINGNG</text>
+    </g>
+
+    <!-- Main 2-line Chinese Title -->
+    <text x="84" y="324" font-family="-apple-system, 'SF Pro Display', 'PingFang SC', sans-serif" font-size="80" font-weight="700" fill="#141A2E"><tspan font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-weight="700" letter-spacing="-1.9">Chrome</tspan><tspan dx="16" font-family="'PingFang SC', -apple-system, sans-serif" font-weight="600" letter-spacing="0.5">浏览器</tspan></text>
+    <text x="84" y="426" font-family="'PingFang SC', -apple-system, sans-serif" font-size="80" font-weight="600" fill="#141A2E" letter-spacing="0.5">渲染机制</text>
+
+    <!-- Multi-process architecture pill strip -->
+    <g transform="translate(84, 502)">
+      <!-- Browser -->
+      <g filter="url(#chipShadow)">
+        <rect x="0" y="0" width="136" height="52" rx="14" fill="#FFFFFF" stroke="#DCE5FA" stroke-width="1.5" />
+      </g>
+      <circle cx="22" cy="26" r="6" fill="#4285F4" />
+      <text x="38" y="33" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="20" font-weight="600" fill="#1E293B">Browser</text>
+
+      <!-- Network -->
+      <g transform="translate(152, 0)">
+        <g filter="url(#chipShadow)">
+          <rect x="0" y="0" width="138" height="52" rx="14" fill="#FFFFFF" stroke="#D1FAE5" stroke-width="1.5" />
+        </g>
+        <circle cx="22" cy="26" r="6" fill="#34A853" />
+        <text x="38" y="33" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="20" font-weight="600" fill="#1E293B">Network</text>
+      </g>
+
+      <!-- Renderer -->
+      <g transform="translate(306, 0)">
+        <g filter="url(#chipShadow)">
+          <rect x="0" y="0" width="146" height="52" rx="14" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5" />
+        </g>
+        <circle cx="22" cy="26" r="6" fill="#F59E0B" />
+        <text x="38" y="33" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="20" font-weight="600" fill="#1E293B">Renderer</text>
+      </g>
+
+      <!-- GPU -->
+      <g transform="translate(468, 0)">
+        <g filter="url(#chipShadow)">
+          <rect x="0" y="0" width="102" height="52" rx="14" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5" />
+        </g>
+        <circle cx="22" cy="26" r="6" fill="#EA4335" />
+        <text x="38" y="33" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="20" font-weight="600" fill="#1E293B">GPU</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- 3. Right Isometric Layered RenderingNG Pipeline -->
+  <!-- Two subtle vertical axis guide lines connecting plane stack -->
+  <line x1="1004" y1="128" x2="1004" y2="636" stroke="#94A3B8" stroke-opacity="0.26" stroke-width="1.2" stroke-dasharray="4 6" />
+  <line x1="804" y1="114" x2="804" y2="610" stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 6" />
+
+  <!-- ===== PLANE 05 (Bottom / Front): Composite & Display (unified card frame, no dark chrome bar) ===== -->
+  <g id="plane05">
+    <g transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 638)" filter="url(#softIsoShadow)">
+      <use href="#isoSlab" fill="#1E293B" fill-opacity="0.105" />
+    </g>
+    <g fill="url(#glassEdgeNeutral)">
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 629)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 628)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 627)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 626)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 625)" />
+    </g>
+    <g transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 624)">
+      <rect x="-145" y="-90" width="290" height="180" rx="14" fill="url(#planeGrad)" stroke="#EA4335" stroke-width="2.2" stroke-opacity="0.90" />
+      <g clip-path="url(#planeClip)">
+        <!-- Rendered sidebar (matching standard -132..132 x -76..76 inner frame) -->
+        <rect x="-132" y="-76" width="54" height="152" rx="8" fill="#EDF2FA" />
+        <rect x="-123" y="-62" width="36" height="8.5" rx="4.25" fill="#4285F4" />
+        <rect x="-123" y="-44" width="30" height="7" rx="3.5" fill="#94A3B8" />
+        <rect x="-123" y="-29" width="34" height="7" rx="3.5" fill="#94A3B8" />
+        <rect x="-123" y="-14" width="26" height="7" rx="3.5" fill="#CBD5E1" />
+        <rect x="-123" y="50" width="36" height="14" rx="5" fill="#D2E3FC" />
+
+        <!-- Rendered Hero Banner with vibrant Chrome mini chart bars -->
+        <rect x="-66" y="-76" width="198" height="72" rx="9" fill="url(#heroCardGrad)" />
+        <rect x="-52" y="-60" width="88" height="10" rx="5" fill="#FFFFFF" />
+        <rect x="-52" y="-42" width="114" height="7.5" rx="3.75" fill="#E0E7FF" fill-opacity="0.90" />
+        <rect x="-52" y="-25" width="56" height="12" rx="6" fill="#FFFFFF" />
+        <!-- Crisp colorful mini chart bars -->
+        <rect x="80" y="-34" width="9" height="20" rx="2.5" fill="#FFFFFF" fill-opacity="0.65" />
+        <rect x="93" y="-44" width="9" height="30" rx="2.5" fill="#FFFFFF" fill-opacity="0.88" />
+        <rect x="106" y="-38" width="9" height="24" rx="2.5" fill="#34D399" />
+        <rect x="119" y="-54" width="9" height="40" rx="2.5" fill="#FDE047" />
+
+        <!-- Two bottom rendered UI cards -->
+        <rect x="-66" y="8" width="93" height="68" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2.0" />
+        <circle cx="-50" cy="27" r="8" fill="#DBEAFE" />
+        <circle cx="-50" cy="27" r="4" fill="#4285F4" />
+        <rect x="-35" y="23" width="48" height="8" rx="4" fill="#1E293B" />
+        <rect x="-56" y="45" width="70" height="7" rx="3.5" fill="#94A3B8" />
+        <rect x="-56" y="59" width="52" height="7" rx="3.5" fill="#CBD5E1" />
+
+        <rect x="37" y="8" width="95" height="68" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2.0" />
+        <circle cx="53" cy="27" r="8" fill="#DCFCE7" />
+        <circle cx="53" cy="27" r="4" fill="#34A853" />
+        <rect x="68" y="23" width="50" height="8" rx="4" fill="#1E293B" />
+        <rect x="47" y="45" width="72" height="7" rx="3.5" fill="#94A3B8" />
+        <rect x="47" y="59" width="48" height="7" rx="3.5" fill="#CBD5E1" />
+      </g>
+    </g>
+  </g>
+
+  <!-- ===== PLANE 04: GPU Rasterize (Crisp 4x3 Tiles + Sleek Lifted Layer) ===== -->
+  <g id="plane04">
+    <g transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 514)" filter="url(#softIsoShadow)">
+      <use href="#isoSlab" fill="#1E293B" fill-opacity="0.095" />
+    </g>
+    <g fill="url(#glassEdgeNeutral)">
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 505)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 504)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 503)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 502)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 501)" />
+    </g>
+    <g transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 500)">
+      <rect x="-145" y="-90" width="290" height="180" rx="14" fill="url(#planeGrad)" stroke="#F97316" stroke-width="2.2" stroke-opacity="0.88" />
+      <g clip-path="url(#planeClip)">
+        <!-- Rasterized base blocks -->
+        <rect x="-132" y="-76" width="54" height="152" rx="6" fill="#FFEDD5" fill-opacity="0.55" />
+        <rect x="-66" y="-76" width="198" height="62" rx="8" fill="#F97316" fill-opacity="0.16" />
+        <rect x="-66" y="-2" width="94" height="78" rx="8" fill="#FFFFFF" fill-opacity="0.92" />
+        <rect x="38" y="-2" width="94" height="78" rx="8" fill="#FFFFFF" fill-opacity="0.92" />
+
+        <!-- Highlighted active raster tiles -->
+        <rect x="-72.5" y="-90" width="72.5" height="60" fill="#FBBC05" fill-opacity="0.18" />
+        <rect x="0" y="-30" width="72.5" height="60" fill="#F97316" fill-opacity="0.18" />
+        <rect x="72.5" y="-30" width="72.5" height="60" fill="#4285F4" fill-opacity="0.14" />
+        <rect x="-72.5" y="30" width="72.5" height="60" fill="#F97316" fill-opacity="0.14" />
+
+        <!-- Sharp 4x3 GPU Tile Grid -->
+        <line x1="-72.5" y1="-90" x2="-72.5" y2="90" stroke="#EA580C" stroke-width="2.2" stroke-opacity="0.72" />
+        <line x1="0" y1="-90" x2="0" y2="90" stroke="#EA580C" stroke-width="2.2" stroke-opacity="0.72" />
+        <line x1="72.5" y1="-90" x2="72.5" y2="90" stroke="#EA580C" stroke-width="2.2" stroke-opacity="0.72" />
+
+        <line x1="-145" y1="-30" x2="145" y2="-30" stroke="#EA580C" stroke-width="2.2" stroke-opacity="0.72" />
+        <line x1="-145" y1="30" x2="145" y2="30" stroke="#EA580C" stroke-width="2.2" stroke-opacity="0.72" />
+
+        <!-- Tile corner intersection dots -->
+        <circle cx="-72.5" cy="-30" r="4" fill="#EA580C" />
+        <circle cx="0" cy="-30" r="4" fill="#EA580C" />
+        <circle cx="72.5" cy="-30" r="4" fill="#EA580C" />
+        <circle cx="-72.5" cy="30" r="4" fill="#EA580C" />
+        <circle cx="0" cy="30" r="4" fill="#EA580C" />
+        <circle cx="72.5" cy="30" r="4" fill="#EA580C" />
+      </g>
+    </g>
+    <!-- Soft cast shadow beneath sleek lifted compositor sub-layer -->
+    <g transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 500)" filter="url(#liftedShadow)">
+      <rect x="28" y="-20" width="98" height="50" rx="9" fill="#1E293B" fill-opacity="0.18" />
+    </g>
+    <!-- Sleeker lifted compositor sub-layer -->
+    <g transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 482)">
+      <rect x="24" y="-26" width="98" height="50" rx="9" fill="url(#liftedTileGrad)" stroke="#FFFFFF" stroke-width="2.0" />
+      <rect x="35" y="-14" width="46" height="8" rx="4" fill="#FFFFFF" />
+      <rect x="35" y="-1" width="68" height="6.5" rx="3.25" fill="#FFEDD5" />
+      <rect x="35" y="10" width="38" height="8" rx="4" fill="#FDE047" />
+    </g>
+  </g>
+
+  <!-- ===== PLANE 03: Paint (Display List & Visual Surfaces) ===== -->
+  <g id="plane03">
+    <g transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 390)" filter="url(#softIsoShadow)">
+      <use href="#isoSlab" fill="#1E293B" fill-opacity="0.095" />
+    </g>
+    <g fill="url(#glassEdgeNeutral)">
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 381)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 380)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 379)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 378)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 377)" />
+    </g>
+    <g transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 376)">
+      <rect x="-145" y="-90" width="290" height="180" rx="14" fill="url(#planeGrad)" stroke="#F59E0B" stroke-width="2.2" stroke-opacity="0.88" />
+      <g clip-path="url(#planeClip)">
+        <!-- Color swatches sidebar -->
+        <rect x="-132" y="-76" width="54" height="152" rx="8" fill="#FEF3C7" fill-opacity="0.82" />
+        <circle cx="-115" cy="-55" r="7" fill="#4285F4" />
+        <circle cx="-95" cy="-55" r="7" fill="#34A853" />
+        <circle cx="-115" cy="-35" r="7" fill="#FBBC05" />
+        <circle cx="-95" cy="-35" r="7" fill="#EA4335" />
+        <rect x="-123" y="-12" width="36" height="8" rx="4" fill="#F59E0B" />
+        <rect x="-123" y="4" width="30" height="8" rx="4" fill="#6366F1" fill-opacity="0.82" />
+        <rect x="-123" y="20" width="34" height="8" rx="4" fill="#34A853" fill-opacity="0.82" />
+
+        <!-- Painted hero fill -->
+        <rect x="-66" y="-76" width="198" height="68" rx="9" fill="url(#heroCardGrad)" />
+        <rect x="-52" y="-60" width="84" height="10" rx="5" fill="#FFFFFF" />
+        <rect x="-52" y="-42" width="114" height="7.5" rx="3.75" fill="#E0E7FF" fill-opacity="0.88" />
+        <rect x="-52" y="-26" width="48" height="11" rx="5.5" fill="#FBBF24" />
+
+        <!-- Painted bottom cards -->
+        <rect x="-66" y="4" width="93" height="72" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="2.0" />
+        <rect x="-54" y="16" width="69" height="13" rx="4.5" fill="#4285F4" />
+        <rect x="-54" y="37" width="56" height="8" rx="4" fill="#60A5FA" />
+        <rect x="-54" y="52" width="64" height="8" rx="4" fill="#93C5FD" />
+
+        <rect x="37" y="4" width="95" height="72" rx="8" fill="#ECFDF5" stroke="#34D399" stroke-width="2.0" />
+        <rect x="49" y="16" width="71" height="13" rx="4.5" fill="#34A853" />
+        <rect x="49" y="37" width="60" height="8" rx="4" fill="#34D399" />
+        <rect x="49" y="52" width="68" height="8" rx="4" fill="#6EE7B7" />
+      </g>
+    </g>
+  </g>
+
+  <!-- ===== PLANE 02: Layout (Crisp Blueprint Wireframe & Geometry) ===== -->
+  <g id="plane02">
+    <g transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 266)" filter="url(#softIsoShadow)">
+      <use href="#isoSlab" fill="#1E293B" fill-opacity="0.095" />
+    </g>
+    <g fill="url(#glassEdgeNeutral)">
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 257)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 256)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 255)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 254)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 253)" />
+    </g>
+    <g transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 252)">
+      <rect x="-145" y="-90" width="290" height="180" rx="14" fill="url(#planeGrad)" stroke="#34A853" stroke-width="2.2" stroke-opacity="0.88" />
+      <g clip-path="url(#planeClip)">
+        <!-- Clearer blueprint grid -->
+        <line x1="-145" y1="-45" x2="145" y2="-45" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" />
+        <line x1="-145" y1="0" x2="145" y2="0" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" />
+        <line x1="-145" y1="45" x2="145" y2="45" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" />
+        <line x1="-72" y1="-90" x2="-72" y2="90" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" />
+        <line x1="32" y1="-90" x2="32" y2="90" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" />
+
+        <!-- Wireframe sidebar box -->
+        <rect x="-132" y="-76" width="54" height="152" rx="7" fill="#DCFCE7" fill-opacity="0.45" stroke="#16A34A" stroke-width="2.4" stroke-dasharray="6 3" />
+        <rect x="-122" y="-61" width="34" height="11" rx="3" fill="none" stroke="#16A34A" stroke-width="2.0" />
+        <rect x="-122" y="-41" width="34" height="9" rx="2.5" fill="none" stroke="#64748B" stroke-width="1.8" />
+        <rect x="-122" y="-24" width="28" height="9" rx="2.5" fill="none" stroke="#64748B" stroke-width="1.8" />
+
+        <!-- Wireframe hero box with diagonals -->
+        <rect x="-66" y="-76" width="198" height="68" rx="7" fill="#ECFDF5" fill-opacity="0.52" stroke="#16A34A" stroke-width="2.4" />
+        <line x1="-66" y1="-76" x2="132" y2="-8" stroke="#16A34A" stroke-width="1.6" stroke-opacity="0.48" />
+        <line x1="132" y1="-76" x2="-66" y2="-8" stroke="#16A34A" stroke-width="1.6" stroke-opacity="0.48" />
+        <!-- Dimension ticks -->
+        <line x1="-66" y1="-84" x2="132" y2="-84" stroke="#15803D" stroke-width="1.8" />
+        <line x1="-66" y1="-87.5" x2="-66" y2="-80.5" stroke="#15803D" stroke-width="1.8" />
+        <line x1="132" y1="-87.5" x2="132" y2="-80.5" stroke="#15803D" stroke-width="1.8" />
+
+        <!-- Wireframe bottom two columns -->
+        <rect x="-66" y="4" width="93" height="72" rx="7" fill="#EEF2FF" fill-opacity="0.35" stroke="#4F46E5" stroke-width="2.4" stroke-dasharray="6 3" />
+        <rect x="-54" y="16" width="69" height="19" rx="4" fill="none" stroke="#4F46E5" stroke-width="2.0" />
+        <rect x="-54" y="44" width="68" height="7" rx="3.5" fill="#94A3B8" />
+        <rect x="-54" y="57" width="54" height="7" rx="3.5" fill="#CBD5E1" />
+
+        <rect x="37" y="4" width="95" height="72" rx="7" fill="#EEF2FF" fill-opacity="0.35" stroke="#4F46E5" stroke-width="2.4" stroke-dasharray="6 3" />
+        <rect x="49" y="16" width="71" height="19" rx="4" fill="none" stroke="#4F46E5" stroke-width="2.0" />
+        <rect x="49" y="44" width="70" height="7" rx="3.5" fill="#94A3B8" />
+        <rect x="49" y="57" width="56" height="7" rx="3.5" fill="#CBD5E1" />
+      </g>
+    </g>
+  </g>
+
+  <!-- ===== PLANE 01 (Top / Back): Parse (URL + DOM & CSSOM Trees) ===== -->
+  <g id="plane01">
+    <g transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 142)" filter="url(#softIsoShadow)">
+      <use href="#isoSlab" fill="#1E293B" fill-opacity="0.095" />
+    </g>
+    <g fill="url(#glassEdgeNeutral)">
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 133)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 132)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 131)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 130)" />
+      <use href="#isoSlab" transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 129)" />
+    </g>
+    <g transform="matrix(0.85, 0.248, -0.85, 0.248, 1004, 128)">
+      <rect x="-145" y="-90" width="290" height="180" rx="14" fill="url(#planeGrad)" stroke="#4285F4" stroke-width="2.2" stroke-opacity="0.88" />
+      <g clip-path="url(#planeClip)">
+        <!-- Crisp URL bar -->
+        <rect x="-130" y="-76" width="260" height="25" rx="12.5" fill="#EEF3FE" stroke="#93C5FD" stroke-width="2.0" />
+        <circle cx="-112" cy="-63.5" r="6" fill="#4285F4" />
+        <rect x="-96" y="-68" width="128" height="9" rx="4.5" fill="#4285F4" fill-opacity="0.72" />
+        <rect x="44" y="-68" width="48" height="9" rx="4.5" fill="#94A3B8" />
+
+        <!-- DOM Tree (Left side - Google Blue) -->
+        <g stroke="#4285F4" stroke-width="2.8" fill="none">
+          <path d="M -68 -24 L -102 10" />
+          <path d="M -68 -24 L -34 10" />
+          <path d="M -102 10 L -120 46" />
+          <path d="M -102 10 L -82 46" />
+          <path d="M -34 10 L -50 46" />
+          <path d="M -34 10 L -16 46" />
+        </g>
+        <circle cx="-68" cy="-24" r="11" fill="#4285F4" />
+        <circle cx="-102" cy="10" r="9.5" fill="#60A5FA" />
+        <circle cx="-34" cy="10" r="9.5" fill="#60A5FA" />
+        <circle cx="-120" cy="46" r="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.4" />
+        <circle cx="-82" cy="46" r="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.4" />
+        <circle cx="-50" cy="46" r="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.4" />
+        <circle cx="-16" cy="46" r="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.4" />
+
+        <!-- Center separator -->
+        <line x1="6" y1="-28" x2="6" y2="60" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4 4" />
+
+        <!-- CSSOM Tree (Right side - Indigo) -->
+        <g stroke="#6366F1" stroke-width="2.8" fill="none">
+          <path d="M 74 -24 L 42 10" />
+          <path d="M 74 -24 L 106 10" />
+          <path d="M 42 10 L 28 46" />
+          <path d="M 42 10 L 58 46" />
+          <path d="M 106 10 L 92 46" />
+          <path d="M 106 10 L 122 46" />
+        </g>
+        <rect x="63" y="-35" width="22" height="22" rx="5.5" fill="#6366F1" />
+        <rect x="32.5" y="0.5" width="19" height="19" rx="4.5" fill="#818CF8" />
+        <rect x="96.5" y="0.5" width="19" height="19" rx="4.5" fill="#818CF8" />
+        <rect x="20" y="38" width="16" height="16" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2.4" />
+        <rect x="50" y="38" width="16" height="16" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2.4" />
+        <rect x="84" y="38" width="16" height="16" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2.4" />
+        <rect x="114" y="38" width="16" height="16" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2.4" />
+
+        <!-- Crisp bottom tags -->
+        <rect x="-100" y="64" width="64" height="9" rx="4.5" fill="#93C5FD" />
+        <rect x="42" y="64" width="64" height="9" rx="4.5" fill="#A5B4FC" />
+      </g>
+    </g>
+  </g>
+
+  <!-- 4. Leader Lines & Aligned Right-Side Stage Callout Badges (no arrows/spine) -->
+  <!-- Badge 01: 解析 Parse -->
+  <g id="callout01">
+    <line x1="1218" y1="142" x2="1308" y2="142" stroke="#4285F4" stroke-width="2.4" stroke-opacity="0.85" />
+    <circle cx="1218" cy="142" r="5.5" fill="#4285F4" />
+    <g transform="translate(1308, 98)" filter="url(#badgeShadow)">
+      <rect x="0" y="0" width="404" height="88" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.8" />
+    </g>
+    <circle cx="1356" cy="142" r="24" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.8" />
+    <text x="1356" y="149.5" text-anchor="middle" font-family="-apple-system, 'SF Pro Display', sans-serif" font-size="21" font-weight="700" fill="#2563EB">01</text>
+    <text x="1398" y="154" font-family="'PingFang SC', -apple-system, sans-serif" font-size="36" font-weight="600" fill="#0F172A">解析<tspan dx="14" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="26" font-weight="500" fill="#475569">Parse</tspan></text>
+  </g>
+
+  <!-- Badge 02: 布局 Layout -->
+  <g id="callout02">
+    <line x1="1218" y1="266" x2="1308" y2="266" stroke="#34A853" stroke-width="2.4" stroke-opacity="0.85" />
+    <circle cx="1218" cy="266" r="5.5" fill="#34A853" />
+    <g transform="translate(1308, 222)" filter="url(#badgeShadow)">
+      <rect x="0" y="0" width="404" height="88" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.8" />
+    </g>
+    <circle cx="1356" cy="266" r="24" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8" />
+    <text x="1356" y="273.5" text-anchor="middle" font-family="-apple-system, 'SF Pro Display', sans-serif" font-size="21" font-weight="700" fill="#15803D">02</text>
+    <text x="1398" y="278" font-family="'PingFang SC', -apple-system, sans-serif" font-size="36" font-weight="600" fill="#0F172A">布局<tspan dx="14" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="26" font-weight="500" fill="#475569">Layout</tspan></text>
+  </g>
+
+  <!-- Badge 03: 绘制 Paint -->
+  <g id="callout03">
+    <line x1="1218" y1="390" x2="1308" y2="390" stroke="#F59E0B" stroke-width="2.4" stroke-opacity="0.86" />
+    <circle cx="1218" cy="390" r="5.5" fill="#F59E0B" />
+    <g transform="translate(1308, 346)" filter="url(#badgeShadow)">
+      <rect x="0" y="0" width="404" height="88" rx="18" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.8" />
+    </g>
+    <circle cx="1356" cy="390" r="24" fill="#FFFBEB" stroke="#FBBF24" stroke-width="1.8" />
+    <text x="1356" y="397.5" text-anchor="middle" font-family="-apple-system, 'SF Pro Display', sans-serif" font-size="21" font-weight="700" fill="#B45309">03</text>
+    <text x="1398" y="402" font-family="'PingFang SC', -apple-system, sans-serif" font-size="36" font-weight="600" fill="#0F172A">绘制<tspan dx="14" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="26" font-weight="500" fill="#475569">Paint</tspan></text>
+  </g>
+
+  <!-- Badge 04: 光栅化 Raster -->
+  <g id="callout04">
+    <line x1="1218" y1="514" x2="1308" y2="514" stroke="#F97316" stroke-width="2.4" stroke-opacity="0.88" />
+    <circle cx="1218" cy="514" r="5.5" fill="#F97316" />
+    <g transform="translate(1308, 470)" filter="url(#badgeShadow)">
+      <rect x="0" y="0" width="404" height="88" rx="18" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.8" />
+    </g>
+    <circle cx="1356" cy="514" r="24" fill="#FFF7ED" stroke="#FB923C" stroke-width="1.8" />
+    <text x="1356" y="521.5" text-anchor="middle" font-family="-apple-system, 'SF Pro Display', sans-serif" font-size="21" font-weight="700" fill="#C2410C">04</text>
+    <text x="1398" y="526" font-family="'PingFang SC', -apple-system, sans-serif" font-size="36" font-weight="600" fill="#0F172A">光栅化<tspan dx="14" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="26" font-weight="500" fill="#475569">Raster</tspan></text>
+  </g>
+
+  <!-- Badge 05: 合成 Composite -->
+  <g id="callout05">
+    <line x1="1218" y1="638" x2="1308" y2="638" stroke="#EA4335" stroke-width="2.4" stroke-opacity="0.88" />
+    <circle cx="1218" cy="638" r="5.5" fill="#EA4335" />
+    <g transform="translate(1308, 594)" filter="url(#badgeShadow)">
+      <rect x="0" y="0" width="404" height="88" rx="18" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.8" />
+    </g>
+    <circle cx="1356" cy="638" r="24" fill="#FEF2F2" stroke="#F87171" stroke-width="1.8" />
+    <text x="1356" y="645.5" text-anchor="middle" font-family="-apple-system, 'SF Pro Display', sans-serif" font-size="21" font-weight="700" fill="#DC2626">05</text>
+    <text x="1398" y="650" font-family="'PingFang SC', -apple-system, sans-serif" font-size="36" font-weight="600" fill="#0F172A">合成<tspan dx="14" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="26" font-weight="500" fill="#475569">Composite</tspan></text>
+  </g>
+</svg>

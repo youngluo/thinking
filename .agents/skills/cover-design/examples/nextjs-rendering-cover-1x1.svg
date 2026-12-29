@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <!-- Pure crisp nextjs.org white canvas (identical to 2.35:1 banner) -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="60%" stop-color="#FCFCFC" />
+      <stop offset="100%" stop-color="#F7F7F7" />
+    </linearGradient>
+
+    <!-- Monochrome -> Next.js Blueprint Blue progression (concept-chip connector) -->
+    <linearGradient id="nextBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#171717" />
+      <stop offset="34%" stop-color="#737373" />
+      <stop offset="68%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#0070F3" />
+    </linearGradient>
+
+    <!-- Subtle neutral dot grid (identical to 2.35:1 banner) -->
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#A3A3A3" fill-opacity="0.20" />
+    </pattern>
+
+    <linearGradient id="gridFade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.35" />
+    </linearGradient>
+
+    <mask id="gridMask">
+      <rect width="1000" height="1000" fill="url(#gridFade)" />
+    </mask>
+
+    <!-- Pure neutral chip shadow (identical to 2.35:1 banner) -->
+    <filter id="chipShadow" x="-16%" y="-25%" width="132%" height="175%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur" />
+      <feOffset in="blur" dx="0" dy="4" result="offsetBlur" />
+      <feColorMatrix in="offsetBlur" type="matrix"
+        values="0 0 0 0 0.00   0 0 0 0 0.00   0 0 0 0 0.00   0 0 0 0.055 0" result="shadow" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 1. Background -->
+  <rect width="1000" height="1000" fill="url(#bgGrad)" />
+  <rect width="1000" height="1000" fill="url(#dotGrid)" mask="url(#gridMask)" />
+
+  <!-- 2. Exact #editorialColumn from 2.35:1 banner, scaled 1.44x and optically centered -->
+  <g id="editorialColumn" transform="translate(101, 222) scale(1.44) translate(-84, -174)">
+    <!-- Category pill badge: authentic Vercel triangle ▲ / NEXT.JS · APP ROUTER -->
+    <g transform="translate(84, 174)">
+      <rect x="0" y="0" width="318" height="44" rx="22" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1.4" />
+      <!-- Vercel triangle mark -->
+      <polygon points="28,15 36.5,29.5 19.5,29.5" fill="#000000" />
+      <!-- Subtle slash divider -->
+      <line x1="48" y1="30" x2="55" y2="14" stroke="#D4D4D4" stroke-width="1.6" stroke-linecap="round" />
+      <text x="66" y="28" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="16.5" font-weight="600" letter-spacing="1.3" fill="#171717">NEXT.JS · APP ROUTER</text>
+    </g>
+
+    <!-- Main 2-line Title (pure black / near-black) -->
+    <text x="84" y="324" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="84" font-weight="700" letter-spacing="-2.0" fill="#000000">Next.js</text>
+    <text x="84" y="426" font-family="'PingFang SC', -apple-system, sans-serif" font-size="80" font-weight="600" letter-spacing="0.5" fill="#171717">渲染机制</text>
+
+    <!-- 4 Core Concept Chips (strictly monochrome -> Next.js Blue) -->
+    <g transform="translate(84, 502)">
+      <!-- RSC -->
+      <g filter="url(#chipShadow)">
+        <rect x="0" y="0" width="102" height="52" rx="14" fill="#FFFFFF" stroke="#B8B8B8" stroke-width="1.5" />
+      </g>
+      <circle cx="22" cy="26" r="6" fill="#171717" />
+      <text x="38" y="33" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="20" font-weight="600" fill="#171717">RSC</text>
+
+      <!-- SSR -->
+      <g transform="translate(118, 0)">
+        <g filter="url(#chipShadow)">
+          <rect x="0" y="0" width="102" height="52" rx="14" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1.5" />
+        </g>
+        <circle cx="22" cy="26" r="6" fill="#666666" />
+        <text x="38" y="33" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="20" font-weight="600" fill="#171717">SSR</text>
+      </g>
+
+      <!-- Suspense -->
+      <g transform="translate(236, 0)">
+        <g filter="url(#chipShadow)">
+          <rect x="0" y="0" width="150" height="52" rx="14" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1.5" />
+        </g>
+        <circle cx="22" cy="26" r="6" fill="#3B82F6" />
+        <text x="38" y="33" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="20" font-weight="600" fill="#171717">Suspense</text>
+      </g>
+
+      <!-- Hydration -->
+      <g transform="translate(402, 0)">
+        <g filter="url(#chipShadow)">
+          <rect x="0" y="0" width="152" height="52" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5" />
+        </g>
+        <circle cx="22" cy="26" r="6" fill="#0070F3" />
+        <text x="38" y="33" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="20" font-weight="600" fill="#171717">Hydration</text>
+      </g>
+    </g>
+  </g>
+</svg>

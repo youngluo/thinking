@@ -1,0 +1,54 @@
+{
+  "layout": "pipeline",
+  "slug": "frontend-build",
+  "canvas": {
+    "bg": [
+      "#FFFFFF",
+      "#F5FAFF",
+      "#E3EEF9"
+    ]
+  },
+  "eyebrow": {
+    "text": "FRONTEND · BUILD",
+    "icon": "single_dot",
+    "dot_color": "#136EAE"
+  },
+  "title": [
+    "前端构建",
+    "从源码到产物"
+  ],
+  "chips": [
+    {
+      "label": "AST",
+      "color": "#136EAE"
+    },
+    {
+      "label": "模块图",
+      "color": "#008469"
+    },
+    {
+      "label": "Chunk",
+      "color": "#7150C7"
+    }
+  ],
+  "stages": [
+    {
+      "zh": "解析",
+      "en": "Parse",
+      "color": "#136EAE",
+      "svg_file": "stages/parse.svg"
+    },
+    {
+      "zh": "构图",
+      "en": "Module Graph",
+      "color": "#008469",
+      "svg_file": "stages/graph.svg"
+    },
+    {
+      "zh": "打包",
+      "en": "Bundle",
+      "color": "#7150C7",
+      "svg_file": "stages/bundle.svg"
+    }
+  ]
+}
