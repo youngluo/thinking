@@ -10,7 +10,6 @@ from pathlib import Path
 
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
-LIST_RE = re.compile(r"^(\s*)(?:[-+*]|\d+[.)])\s+(.+?)\s*$")
 NUMBERED_TITLE_RE = re.compile(
     r"^(?:\d+(?:\.\d+)*(?:[.、．)）]\s*|\s+|$)|"
     r"[一二三四五六七八九十百]+(?:[、.．)）]\s*|\s+|$)|"
@@ -97,43 +96,6 @@ def validate_quotes(errors: list[str], path: Path, lines: list[tuple[int, str]])
         fail(errors, path, number, f"引号 {opening}{OPENING_QUOTES[opening]} 没有闭合")
 
 
-def validate_lists(errors: list[str], path: Path, lines: list[tuple[int, str]]) -> None:
-    group: list[tuple[int, str]] = []
-    group_indent: int | None = None
-
-    def flush() -> None:
-        nonlocal group, group_indent
-        if len(group) < 2:
-            group = []
-            group_indent = None
-            return
-        for line, text in group[:-1]:
-            if not text.endswith("；"):
-                fail(errors, path, line, "列表非末项应以中文分号结尾")
-        line, text = group[-1]
-        if not text.endswith("。"):
-            fail(errors, path, line, "列表末项应以中文句号结尾")
-        group = []
-        group_indent = None
-
-    for number, line in lines:
-        match = LIST_RE.match(line)
-        if not match:
-            if line.strip():
-                flush()
-            continue
-        indent = len(match.group(1).replace("\t", "    "))
-        text = match.group(2).strip()
-        if group_indent is None or indent == group_indent:
-            group_indent = indent
-            group.append((number, text))
-        else:
-            flush()
-            group_indent = indent
-            group.append((number, text))
-    flush()
-
-
 def validate(path: Path) -> list[str]:
     errors: list[str] = []
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -183,7 +145,6 @@ def validate(path: Path) -> list[str]:
 
     body_lines = [(number, line) for number, line in visible if number > frontmatter_end]
     validate_quotes(errors, path, body_lines)
-    validate_lists(errors, path, body_lines)
     return errors
 
 
