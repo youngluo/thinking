@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "import"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "typescript/consistent-type-imports": "error",
+    "import/first": "error",
+    "react/react-in-jsx-scope": "off",
+    "react/set-state-in-effect": "off",
+    "no-unused-vars": "error"
+  },
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/*.test.ts",
+    "**/*.test.js",
+    "apps/docs/doc_build/**",
+    "apps/docs/.rspress/**",
+    ".turbo/**"
+  ],
+  "overrides": [
+    {
+      "files": ["packages/utils/src/**/*.ts"],
+      "rules": {
+        "no-unused-vars": "off",
+        "no-eval": "off",
+        "typescript/no-explicit-any": "off",
+        "typescript/ban-ts-comment": "off",
+        "typescript/no-this-alias": "off",
+        "typescript/no-unsafe-function-type": "off",
+        "no-empty": "off",
+        "no-constant-condition": "off",
+        "prefer-const": "off",
+        "prefer-rest-params": "off"
+      }
+    }
+  ]
+}

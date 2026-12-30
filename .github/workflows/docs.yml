@@ -5,12 +5,11 @@ on:
     branches: [main]
     paths:
       - "packages/utils/src/**/*.ts"
-      - "packages/utils/__tests__/**"
       - "apps/docs/**"
-      - "scripts/**"
       - "package.json"
       - "turbo.json"
       - "pnpm-workspace.yaml"
+      - "pnpm-lock.yaml"
       - ".github/workflows/docs.yml"
 
 permissions:

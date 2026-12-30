@@ -1,5 +1,5 @@
-import { dirname, join } from 'node:path'
 import type { RspressPlugin } from '@rspress/core'
+import { dirname, join } from 'node:path'
 
 export type ImageZoomOptions = {
   selector?: string

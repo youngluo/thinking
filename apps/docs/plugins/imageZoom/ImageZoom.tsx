@@ -1,8 +1,8 @@
+import type { PanZoom } from 'panzoom'
+import type { MouseEvent } from 'react'
 import { useLocation } from '@rspress/core/runtime'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import createPanZoom from 'panzoom'
-import type { PanZoom } from 'panzoom'
-import type { MouseEvent } from 'react'
 import './ImageZoom.css'
 
 type ImageZoomProps = {
@@ -49,10 +49,7 @@ function getFittedSize(element: ZoomableElement, container: HTMLElement) {
   }
 }
 
-function getCenteredPosition(
-  size: { width: number; height: number },
-  container: HTMLElement
-) {
+function getCenteredPosition(size: { width: number; height: number }, container: HTMLElement) {
   return {
     x: (container.clientWidth - size.width) / 2,
     y: (container.clientHeight - size.height) / 2,
@@ -64,15 +61,9 @@ function isEventInsideContent(event: Event, content: ZoomableElement) {
 }
 
 export default function ImageZoom(props: ImageZoomProps) {
-  const {
-    selector = '.rspress-doc img, .rspress-doc svg',
-    minZoom = 0.5,
-    maxZoom = 8,
-  } = props
+  const { selector = '.rspress-doc img, .rspress-doc svg', minZoom = 0.5, maxZoom = 8 } = props
   const { pathname } = useLocation()
-  const [activeElement, setActiveElement] = useState<ZoomableElement | null>(
-    null
-  )
+  const [activeElement, setActiveElement] = useState<ZoomableElement | null>(null)
   const [isClosing, setIsClosing] = useState(false)
   const viewportRef = useRef<HTMLDivElement | null>(null)
   const panZoomRef = useRef<PanZoom | null>(null)
@@ -96,10 +87,8 @@ export default function ImageZoom(props: ImageZoomProps) {
   )
 
   useEffect(() => {
-    const elements = Array.from(document.querySelectorAll(selector)).filter(
-      isZoomableElement
-    )
-    const cleanups = elements.map((element) => {
+    const elements = Array.from(document.querySelectorAll(selector)).filter(isZoomableElement)
+    const cleanups = elements.map(element => {
       const onClick = (event: Event) => {
         event.preventDefault()
         setIsClosing(false)
@@ -116,7 +105,7 @@ export default function ImageZoom(props: ImageZoomProps) {
     })
 
     return () => {
-      cleanups.forEach((cleanup) => cleanup())
+      cleanups.forEach(cleanup => cleanup())
     }
   }, [pathname, selector])
 
@@ -144,8 +133,7 @@ export default function ImageZoom(props: ImageZoomProps) {
     }
 
     const { overflow, paddingRight } = document.body.style
-    const scrollbarWidth =
-      window.innerWidth - document.documentElement.clientWidth
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
 
     document.body.style.overflow = 'hidden'
     if (scrollbarWidth > 0) {
@@ -184,13 +172,13 @@ export default function ImageZoom(props: ImageZoomProps) {
     scene.addEventListener('dblclick', onDoubleClick, { capture: true })
 
     const panZoom = createPanZoom(scene, {
-      beforeMouseDown: (event) => !isEventInsideContent(event, clone),
-      beforeWheel: (event) => !isEventInsideContent(event, clone),
+      beforeMouseDown: event => !isEventInsideContent(event, clone),
+      beforeWheel: event => !isEventInsideContent(event, clone),
       bounds: true,
       boundsPadding: 0.2,
       minZoom,
       maxZoom,
-      onTouch: (event) => isEventInsideContent(event, clone),
+      onTouch: event => isEventInsideContent(event, clone),
       smoothScroll: false,
     })
 
@@ -219,25 +207,15 @@ export default function ImageZoom(props: ImageZoomProps) {
       role="dialog"
       aria-modal="true"
       aria-label="图片预览"
-      onAnimationEnd={(event) => {
+      onAnimationEnd={event => {
         if (isClosing && event.currentTarget === event.target) {
           finishClose()
         }
-      }}
-    >
-      <button
-        className="image-zoom__close"
-        type="button"
-        aria-label="关闭"
-        onClick={close}
-      >
+      }}>
+      <button className="image-zoom__close" type="button" aria-label="关闭" onClick={close}>
         ×
       </button>
-      <div
-        ref={viewportRef}
-        className="image-zoom__viewport"
-        onClick={onViewportClick}
-      />
+      <div ref={viewportRef} className="image-zoom__viewport" onClick={onViewportClick} />
     </div>
   )
 }

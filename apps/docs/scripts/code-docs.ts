@@ -1,14 +1,7 @@
-import chokidar from 'chokidar'
-import {
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  writeFileSync,
-} from 'fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'fs'
 import { basename, dirname, join, relative, sep } from 'path'
 import { fileURLToPath } from 'url'
+import { watch } from 'chokidar'
 
 const currentFilePath = fileURLToPath(import.meta.url)
 const docsRoot = join(dirname(currentFilePath), '..')
@@ -50,9 +43,7 @@ function extractFunctionDocs(content: string): FunctionDoc[] {
     const funcName = match[3] || match[5]
     const funcStart = match.index + match[0].indexOf(funcSignature)
 
-    if (
-      usedRanges.some(([start, end]) => funcStart >= start && funcStart < end)
-    ) {
+    if (usedRanges.some(([start, end]) => funcStart >= start && funcStart < end)) {
       continue
     }
 
@@ -61,13 +52,9 @@ function extractFunctionDocs(content: string): FunctionDoc[] {
     let hasSummary = false
 
     if (jsdoc) {
-      const lines = jsdoc
-        .split('\n')
-        .map((line) => line.replace(/^\s*\*\s?/, '').replace(/\s*$/, ''))
+      const lines = jsdoc.split('\n').map(line => line.replace(/^\s*\*\s?/, '').replace(/\s*$/, ''))
 
-      const summaryLine = lines.find((line) =>
-        line.trim().startsWith('@summary')
-      )
+      const summaryLine = lines.find(line => line.trim().startsWith('@summary'))
       hasSummary = !!summaryLine
       if (summaryLine) {
         title = summaryLine.replace('@summary', '').trim() || funcName
@@ -103,7 +90,7 @@ function extractFunctionDocs(content: string): FunctionDoc[] {
     let code = content.substring(lastNewline + 1, funcEnd)
     code = code
       .split('\n')
-      .map((line) => line.replace(/\s+$/, ''))
+      .map(line => line.replace(/\s+$/, ''))
       .join('\n')
 
     usedRanges.push([funcStart, funcEnd])
@@ -140,7 +127,7 @@ function buildPageContent(filename: string, funcDocs: FunctionDoc[]) {
   return (
     `# ${filename}\n\n` +
     funcDocs
-      .map((doc) => {
+      .map(doc => {
         if (doc.description) {
           return doc.hasSummary
             ? `## ${doc.title}\n${doc.description}\n\n\`\`\`ts\n${doc.code}\n\`\`\`\n`
@@ -154,7 +141,7 @@ function buildPageContent(filename: string, funcDocs: FunctionDoc[]) {
 }
 
 function getCodeDocPages(): CodeDocPage[] {
-  return getAllTsFiles(sourceDir).flatMap((filePath) => {
+  return getAllTsFiles(sourceDir).flatMap(filePath => {
     const content = readFileSync(filePath, 'utf-8')
     const funcDocs = extractFunctionDocs(content)
     if (funcDocs.length === 0) return []
@@ -182,7 +169,7 @@ function getOutputPath(page: CodeDocPage) {
 function getGeneratedMarkdownFiles(dir: string): string[] {
   if (!existsSync(dir)) return []
 
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+  return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
     const filePath = join(dir, entry.name)
 
     if (entry.isDirectory()) {
@@ -200,7 +187,7 @@ function generateCodeDocs(clean: boolean) {
   if (clean) {
     rmSync(outputDir, { force: true, recursive: true })
   } else {
-    getGeneratedMarkdownFiles(outputDir).forEach((filePath) => {
+    getGeneratedMarkdownFiles(outputDir).forEach(filePath => {
       if (!nextOutputPaths.has(filePath)) {
         rmSync(filePath, { force: true })
       }
@@ -209,15 +196,11 @@ function generateCodeDocs(clean: boolean) {
 
   mkdirSync(outputDir, { recursive: true })
 
-  pages.forEach((page) => {
+  pages.forEach(page => {
     const outputPath = getOutputPath(page)
 
     mkdirSync(dirname(outputPath), { recursive: true })
-    if (
-      !clean &&
-      existsSync(outputPath) &&
-      readFileSync(outputPath, 'utf-8') === page.content
-    ) {
+    if (!clean && existsSync(outputPath) && readFileSync(outputPath, 'utf-8') === page.content) {
       return
     }
 
@@ -246,7 +229,7 @@ export function watchCodeDocs(options: WatchCodeDocsOptions = {}) {
     }, debounceMs)
   }
 
-  const watcher = chokidar.watch(sourceDir, {
+  const watcher = watch(sourceDir, {
     ignoreInitial: true,
     ignored: (path, stats) =>
       path.includes('__tests__') ||
@@ -259,7 +242,7 @@ export function watchCodeDocs(options: WatchCodeDocsOptions = {}) {
   watcher.on('unlink', scheduleSync)
   watcher.on('addDir', scheduleSync)
   watcher.on('unlinkDir', scheduleSync)
-  watcher.on('error', (error) => {
+  watcher.on('error', error => {
     console.error('[code-docs] watcher error', error)
   })
 

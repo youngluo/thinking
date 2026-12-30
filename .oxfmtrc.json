@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "tabWidth": 2,
+  "bracketSpacing": true,
+  "bracketSameLine": true,
+  "trailingComma": "es5",
+  "arrowParens": "avoid",
+  "semi": false,
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "apps/docs/doc_build/**",
+    "apps/docs/.rspress/**",
+    ".turbo/**",
+    "pnpm-lock.yaml"
+  ]
+}

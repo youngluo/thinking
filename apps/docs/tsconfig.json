@@ -25,11 +25,12 @@
   "include": [
     "rspress.config.ts",
     "env.d.ts",
+    "utils.ts",
     "components",
+    "config",
     "plugins",
     "scripts",
-    "theme",
-    "docs",
+    "theme"
   ],
   "mdx": {
     "checkMdx": true
