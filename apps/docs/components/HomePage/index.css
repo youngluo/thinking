@@ -1,13 +1,44 @@
 .thinking-home {
+  --home-bg: #fff;
+  --home-text: #1a1c1c;
+  --home-heading: #0d1326;
+  --home-muted: rgb(68 71 72 / 82%);
+  --home-link: #444748;
+  --home-link-hover: #1a1c1c;
+  --home-subtle: rgb(68 71 72 / 60%);
+  --home-category: rgb(43 92 224 / 84%);
+  --home-draft-color: #8a5300;
+  --home-draft-bg: #fff5cc;
+  --home-draft-border: #f0d075;
+  --home-logo-shadow: 0 1px 2px rgb(13 19 38 / 8%), 0 0 0 1px rgb(13 19 38 / 6%);
+  --home-focus-ring: rgb(59 108 245 / 28%);
+
   position: relative;
   min-height: 100dvh;
   overflow: hidden;
-  color: #1a1c1c;
-  background: #fff;
+  color: var(--home-text);
+  background: var(--home-bg);
   font-family:
-    'PingFang SC', 'Hiragino Sans GB', 'Source Han Sans SC', 'Microsoft YaHei',
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    'PingFang SC', 'Hiragino Sans GB', 'Source Han Sans SC', 'Microsoft YaHei', -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', sans-serif;
   line-height: 1.75;
+}
+
+.dark .thinking-home,
+.rp-dark .thinking-home {
+  --home-bg: var(--rp-c-bg, #121212);
+  --home-text: #eef1f5;
+  --home-heading: #f8fafc;
+  --home-muted: rgb(226 232 240 / 74%);
+  --home-link: rgb(226 232 240 / 78%);
+  --home-link-hover: #f8fafc;
+  --home-subtle: rgb(203 213 225 / 68%);
+  --home-category: #7aa2ff;
+  --home-draft-color: #fcd34d;
+  --home-draft-bg: rgb(245 158 11 / 14%);
+  --home-draft-border: rgb(245 158 11 / 34%);
+  --home-logo-shadow: 0 1px 2px rgb(0 0 0 / 32%), 0 0 0 1px rgb(255 255 255 / 14%);
+  --home-focus-ring: rgb(110 149 255 / 42%);
 }
 
 .thinking-home::before {
@@ -15,12 +46,18 @@
   z-index: 0;
   inset: 0;
   content: '';
-  background-image: url('./image.png');
+  background-image: url('./image.webp');
   background-position: center bottom;
   background-repeat: no-repeat;
   background-size: clamp(760px, 82vw, 1120px) auto;
   opacity: 0.36;
   pointer-events: none;
+}
+
+.dark .thinking-home::before,
+.rp-dark .thinking-home::before {
+  opacity: 0.46;
+  filter: invert(1);
 }
 
 .thinking-home__inner {
@@ -61,17 +98,20 @@
   width: 36px;
   height: 36px;
   border-radius: 9px;
-  box-shadow:
-    0 1px 2px rgb(13 19 38 / 8%),
-    0 0 0 1px rgb(13 19 38 / 6%);
+  box-shadow: var(--home-logo-shadow);
+}
+
+.dark .thinking-home__logo,
+.rp-dark .thinking-home__logo {
+  filter: brightness(0.92);
 }
 
 .thinking-home__eyebrow {
   margin: 0;
-  color: #0d1326;
+  color: var(--home-heading);
   font-family:
-    'PingFang SC', 'Hiragino Sans GB', 'Source Han Sans SC', 'Microsoft YaHei',
-    -apple-system, BlinkMacSystemFont, sans-serif;
+    'PingFang SC', 'Hiragino Sans GB', 'Source Han Sans SC', 'Microsoft YaHei', -apple-system,
+    BlinkMacSystemFont, sans-serif;
   font-size: 30px;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -80,7 +120,7 @@
 
 .thinking-home__intro {
   margin: 0;
-  color: rgb(68 71 72 / 82%);
+  color: var(--home-muted);
   font-size: 14px;
   font-weight: 400;
   line-height: 24px;
@@ -96,7 +136,7 @@
 
 .thinking-home__links a {
   position: relative;
-  color: #444748;
+  color: var(--home-link);
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.05em;
@@ -120,7 +160,7 @@
 
 .thinking-home__links a:hover,
 .thinking-home__links a:focus-visible {
-  color: #1a1c1c;
+  color: var(--home-link-hover);
 }
 
 .thinking-home__links a:hover::after,
@@ -130,7 +170,7 @@
 
 .thinking-home__links a:focus-visible,
 .thinking-home__latest-link:focus-visible {
-  outline: 2px solid rgb(59 108 245 / 28%);
+  outline: 2px solid var(--home-focus-ring);
   outline-offset: 6px;
   border-radius: 4px;
 }
@@ -142,7 +182,7 @@
 .thinking-home__panel-title {
   margin: 0 0 32px;
   padding-bottom: 8px;
-  color: #444748;
+  color: var(--home-link);
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -186,7 +226,7 @@
 }
 
 .thinking-home__latest-date {
-  color: rgb(68 71 72 / 60%);
+  color: var(--home-subtle);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   font-weight: 500;
@@ -195,7 +235,7 @@
 }
 
 .thinking-home__latest-category {
-  color: rgb(43 92 224 / 84%);
+  color: var(--home-category);
   font-size: 11px;
   font-weight: 500;
   line-height: 18px;
@@ -204,9 +244,9 @@
 
 .thinking-home__latest-draft {
   padding: 0 6px;
-  color: #8a5300;
-  background: #fff5cc;
-  border: 1px solid #f0d075;
+  color: var(--home-draft-color);
+  background: var(--home-draft-bg);
+  border: 1px solid var(--home-draft-border);
   border-radius: 999px;
   font-size: 10px;
   font-weight: 600;
@@ -216,7 +256,7 @@
 
 .thinking-home__latest-title {
   overflow: hidden;
-  color: #1a1c1c;
+  color: var(--home-text);
   font-size: 18px;
   font-weight: 500;
   line-height: 30px;
@@ -234,7 +274,7 @@
   display: flex;
   justify-content: center;
   padding: 120px 0 32px;
-  color: rgb(68 71 72 / 60%);
+  color: var(--home-subtle);
   font-size: 13px;
   font-weight: 500;
   line-height: 20px;
@@ -242,12 +282,20 @@
 
 @media (max-width: 720px) {
   .thinking-home::before {
-    background-position: center bottom 24px;
-    background-size: 820px auto;
+    position: absolute;
+    inset: 0;
+    background-position: center bottom -20px;
+    background-size: min(100%, 560px) auto;
+    opacity: 0.36;
+  }
+
+  .dark .thinking-home::before,
+  .rp-dark .thinking-home::before {
+    opacity: 0.44;
   }
 
   .thinking-home__header {
-    padding: 32px 0 80px;
+    padding: 20px 0 56px;
   }
 
   .thinking-home__masthead {
@@ -272,7 +320,19 @@
 
   .thinking-home__links {
     order: 1;
+    gap: 20px;
     margin-top: 0;
+  }
+
+  .thinking-home__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 2px;
+  }
+
+  .thinking-home__links a::after {
+    bottom: 9px;
   }
 
   .thinking-home__latest-list {
@@ -282,6 +342,10 @@
 
   .thinking-home__latest-title {
     white-space: normal;
+  }
+
+  .thinking-home__footer {
+    padding: 84px 0 32px;
   }
 }
 

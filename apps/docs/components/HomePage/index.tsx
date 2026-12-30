@@ -1,6 +1,7 @@
 import type { FC } from 'react'
-import { useMemo } from 'react'
-import { isProduction, usePages, withBase } from '@rspress/core/runtime'
+import { useEffect, useMemo, useState } from 'react'
+import { NoSSR, isProduction, useNav, usePages, withBase } from '@rspress/core/runtime'
+import { SearchPanel } from '@rspress/core/theme'
 import './index.css'
 
 type LatestArticle = {
@@ -63,7 +64,80 @@ function getArticleCategory(routePath: string) {
 
 export const HomePage: FC = () => {
   const { pages } = usePages()
+  const navItems = useNav()
   const showDraftBadge = !isProduction()
+  const [isSearchOpen, setIsSearchOpen] = useState(false)
+
+  useEffect(() => {
+    let rafId: number | undefined
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (
+        isSearchOpen ||
+        rafId !== undefined ||
+        event.key !== '/' ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey
+      ) {
+        return
+      }
+
+      const target = event.target as HTMLElement | null
+      const tagName = target?.tagName
+
+      if (
+        tagName === 'INPUT' ||
+        tagName === 'TEXTAREA' ||
+        tagName === 'SELECT' ||
+        target?.isContentEditable
+      ) {
+        return
+      }
+
+      event.preventDefault()
+      rafId = window.requestAnimationFrame(() => {
+        rafId = undefined
+        setIsSearchOpen(true)
+      })
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      if (rafId !== undefined) {
+        window.cancelAnimationFrame(rafId)
+      }
+    }
+  }, [isSearchOpen])
+
+  const blogHref = useMemo(() => {
+    const firstInternalNav = navItems.find(
+      item => 'link' in item && typeof item.link === 'string' && item.link.startsWith('/')
+    )
+
+    if (
+      firstInternalNav &&
+      'link' in firstInternalNav &&
+      typeof firstInternalNav.link === 'string'
+    ) {
+      const normalized =
+        firstInternalNav.link.endsWith('.html') || firstInternalNav.link.endsWith('/')
+          ? firstInternalNav.link
+          : `${firstInternalNav.link}.html`
+
+      return withBase(normalized)
+    }
+
+    const firstExperiencePage = pages.find(page => page.routePath.startsWith('/experiences/'))
+
+    if (firstExperiencePage) {
+      return withBase(`${firstExperiencePage.routePath}.html`)
+    }
+
+    return withBase('/experiences/架构/如何理解前端架构.html')
+  }, [navItems, pages])
 
   const latestArticles = useMemo(() => {
     return pages
@@ -110,11 +184,13 @@ export const HomePage: FC = () => {
                 />
                 <h1 className="thinking-home__eyebrow">前端边界</h1>
               </div>
-              <p className="thinking-home__intro">探索前端架构、工程实践与 AI Agent 的技术边界。</p>
+              <p className="thinking-home__intro">探索前端架构、全栈工程与 AI Agent 的技术边界。</p>
             </div>
             <nav className="thinking-home__links" aria-label="常用入口">
-              <a href={withBase('/experiences/架构/如何理解前端架构.html')}>Blog</a>
-              <a href="https://github.com/youngluo">GitHub</a>
+              <a href={blogHref}>Blog</a>
+              <a href="https://github.com/youngluo" target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
               <a href={withBase('/rss.xml')}>RSS</a>
             </nav>
           </div>
@@ -150,6 +226,9 @@ export const HomePage: FC = () => {
           <span>© {CURRENT_YEAR} 前端边界</span>
         </footer>
       </div>
+      <NoSSR>
+        <SearchPanel focused={isSearchOpen} setFocused={setIsSearchOpen} />
+      </NoSSR>
     </main>
   )
 }
