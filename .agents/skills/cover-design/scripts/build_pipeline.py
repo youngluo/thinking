@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Build synced horizontal and optional 1:1 SVGs for the pipeline cover layout.
+"""Build synced horizontal, 1:1, and 3:4 SVGs for the pipeline cover layout.
 
 Platform- and theme-agnostic by design: supports 2.35:1 (1800x766), 1.91:1 (1800x942),
-and 16:9 (1800x1012) banners via automatic vertical centering, plus an optically centered
-1:1 (1000x1000) variant derived verbatim from #editorialColumn. Each chip/stage only
-requires a single base `color` hex — tints and contrast shades are derived automatically.
+and 16:9 (1800x1012) banners via automatic vertical centering, an optically centered
+1:1 (1000x1000) variant derived verbatim from #editorialColumn, and a top-bottom
+3:4 (1200x1600) portrait cover combining #editorialColumn with the isometric pipeline.
+Each chip/stage only requires a single base `color` hex — tints and contrast shades
+are derived automatically.
 """
 
 from __future__ import annotations
@@ -35,6 +37,7 @@ ASPECT_GEOMETRY: dict[str, tuple[int, int, int, str]] = {
     "2.35:1": (1800, 766, 0, "2.35x1"),
     "1.91:1": (1800, 942, 88, "og"),
     "16:9": (1800, 1012, 123, "16x9"),
+    "3:4": (1200, 1600, 0, "3x4"),
 }
 
 
@@ -537,7 +540,8 @@ def validate_svg(svg: str, label: str) -> None:
 
 def build_pipeline(spec_path: Path, out_dir: Path, aspect: str | None = None,
                    slug: str | None = None, no_square: bool = False,
-                   square_only: bool = False) -> dict[str, Any]:
+                   square_only: bool = False, no_portrait: bool = False,
+                   portrait_only: bool = False) -> dict[str, Any]:
     spec_path = spec_path.expanduser().resolve()
     if not spec_path.is_file():
         raise SystemExit(f"ERROR: Spec file not found: {spec_path}")
@@ -553,9 +557,18 @@ def build_pipeline(spec_path: Path, out_dir: Path, aspect: str | None = None,
     spec_dir = spec_path.parent
 
     aspect = aspect or spec.get("aspect", "2.35:1")
+    if portrait_only:
+        aspect = "3:4"
+    if aspect == "3:4":
+        portrait_only = True
+        no_square = True
+        no_portrait = False
     if aspect not in ASPECT_GEOMETRY:
         raise SystemExit(f"ERROR: Unsupported aspect '{aspect}'. Choices: {', '.join(ASPECT_GEOMETRY.keys())}")
     banner_w, banner_h, dy, single_preset = ASPECT_GEOMETRY[aspect]
+    build_banner = not square_only and not portrait_only
+    build_square = not no_square and not portrait_only
+    build_portrait = portrait_only or (not square_only and not no_portrait and aspect == "2.35:1")
 
     canvas = spec.get("canvas", {})
     slug = validate_slug(slug if slug is not None else spec.get("slug", spec_path.stem))
@@ -608,7 +621,7 @@ def build_pipeline(spec_path: Path, out_dir: Path, aspect: str | None = None,
     stages = [] if square_only else spec.get("stages", [])
     warnings: list[str] = []
     content_w = max(chip_strip_w, title_w, eyebrow_w, 520.0)
-    if not square_only and 84.0 + content_w > 760.0:
+    if build_banner and 84.0 + content_w > 760.0:
         warnings.append(
             f"Left editorial column right edge (~x={84 + round(content_w)}) nears or overlaps "
             "the right isometric stack (x=804). Consider shortening the title or chip labels."
@@ -626,18 +639,24 @@ def build_pipeline(spec_path: Path, out_dir: Path, aspect: str | None = None,
                 "overflows the 404px badge right edge (x=1712)."
             )
 
-    editorial_transform = ' transform="translate(0, 48)"' if single_line else ""
-    banner_body = f"""  <!-- 2. Left Editorial Column -->
+    stages_markup = render_stages(stages, canvas, spec_dir) if stages and (build_banner or build_portrait) else ""
+    out_dir = out_dir.expanduser().resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    banner_path = output_path(out_dir, slug, single_preset, "svg")
+    if build_banner:
+        editorial_transform = ' transform="translate(0, 48)"' if single_line else ""
+        banner_stages_block = stages_markup if stages_markup else render_stages([], canvas, spec_dir)
+        banner_body = f"""  <!-- 2. Left Editorial Column -->
   <g id="editorialColumn"{editorial_transform}>
 {editorial_inner}
   </g>
 
-{render_stages(stages, canvas, spec_dir)}"""
+{banner_stages_block}"""
 
-    if dy > 0:
-        banner_body = f'  <g transform="translate(0, {dy})">\n{banner_body}\n  </g>'
+        if dy > 0:
+            banner_body = f'  <g transform="translate(0, {dy})">\n{banner_body}\n  </g>'
 
-    banner_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {banner_w} {banner_h}" width="{banner_w}" height="{banner_h}">
+        banner_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {banner_w} {banner_h}" width="{banner_w}" height="{banner_h}">
 {render_defs(canvas, banner_w, banner_h, is_square=False, extra_defs=extra_defs)}
 
   <!-- 1. Background -->
@@ -647,12 +666,6 @@ def build_pipeline(spec_path: Path, out_dir: Path, aspect: str | None = None,
 {banner_body}
 </svg>
 """
-
-
-    out_dir = out_dir.expanduser().resolve()
-    out_dir.mkdir(parents=True, exist_ok=True)
-    banner_path = output_path(out_dir, slug, single_preset, "svg")
-    if not square_only:
         validate_svg(banner_svg, banner_path.name)
         banner_path.write_text(banner_svg, encoding="utf-8")
 
@@ -662,7 +675,7 @@ def build_pipeline(spec_path: Path, out_dir: Path, aspect: str | None = None,
     bottom_y = (chips_y + 52.0) if chips else (438.0 if len(title_markup_lines) >= 2 else 336.0)
     content_h = max(120.0, bottom_y - top_y)
 
-    if not no_square:
+    if build_square:
         scale = max(1.10, min(1.44, round(800.0 / content_w, 2)))
         if "square_scale" in spec:
             scale = float(spec["square_scale"])
@@ -688,11 +701,75 @@ def build_pipeline(spec_path: Path, out_dir: Path, aspect: str | None = None,
         square_path = output_path(out_dir, slug, "1x1", "svg")
         square_path.write_text(square_svg, encoding="utf-8")
 
+    portrait_path: Path | None = None
+    portrait_scale: float | None = None
+    if build_portrait:
+        portrait_scale = max(0.92, min(1.24, round(1016.0 / content_w, 2)))
+        if "portrait_scale" in spec:
+            portrait_scale = float(spec["portrait_scale"])
+        if content_w * portrait_scale > 1060:
+            warnings.append("Portrait title or chips may be clipped. Shorten text or reduce portrait_scale.")
+        ed_h = content_h * portrait_scale
+
+        if stages:
+            ys = stage_y_positions(len(stages))
+            stage_top = ys[0] - 58.3
+            stage_bottom = ys[-1] + 64.0
+            stage_h = stage_bottom - stage_top
+            diagram_scale = 1.12
+            diagram_w = 908.0 * diagram_scale
+            diagram_h = stage_h * diagram_scale
+            diagram_x = round((1200.0 - diagram_w) / 2.0, 1)
+            ed_x = 92.0
+            remaining_h = 1600.0 - ed_h - diagram_h
+            gap = max(72.0, min(128.0, round(remaining_h * 0.24, 1)))
+            total_h = ed_h + gap + diagram_h
+            if total_h > 1440.0:
+                warnings.append("Portrait layout may be vertically cramped. Reduce portrait_scale or stage count.")
+            ed_y = max(64.0, round((1600.0 - total_h) * 0.46, 1))
+            diagram_y = round(ed_y + ed_h + gap, 1)
+            portrait_body = f"""  <!-- 2. Top Editorial Column scaled {portrait_scale:.2f}x -->
+  <g id="editorialColumn" transform="translate({ed_x:g}, {ed_y:g}) scale({portrait_scale:.2f}) translate(-84, -{top_y:g})">
+{editorial_inner}
+  </g>
+
+  <!-- 3. Bottom Isometric Pipeline scaled {diagram_scale:.2f}x -->
+  <g id="pipelineDiagram" transform="translate({diagram_x:g}, {diagram_y:g}) scale({diagram_scale:.2f}) translate(-804, -{stage_top:g})">
+{stages_markup}
+  </g>"""
+        else:
+            ed_x = round((1200.0 - content_w * portrait_scale) / 2.0, 1)
+            ed_y = round((1600.0 - ed_h) / 2.0, 1)
+            portrait_body = f"""  <!-- 2. Exact #editorialColumn scaled {portrait_scale:.2f}x and optically centered -->
+  <g id="editorialColumn" transform="translate({ed_x:g}, {ed_y:g}) scale({portrait_scale:.2f}) translate(-84, -{top_y:g})">
+{editorial_inner}
+  </g>"""
+
+        portrait_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600">
+{render_defs(canvas, 1200, 1600, is_square=False, extra_defs=extra_defs)}
+
+  <!-- 1. Background -->
+  <rect width="1200" height="1600" fill="url(#bgGrad)" />
+  <rect width="1200" height="1600" fill="url(#dotGrid)" mask="url(#gridMask)" />{render_top_bar(canvas, 1200, is_square=True)}
+
+{portrait_body}
+</svg>
+"""
+        validate_svg(portrait_svg, f"{slug}-3x4.svg")
+        portrait_path = output_path(out_dir, slug, "3x4", "svg")
+        portrait_path.write_text(portrait_svg, encoding="utf-8")
+
     command = ["python3", "-B", str(SCRIPT_DIR / "render_cover.py")]
     if square_only:
         command.extend(["--preset", "square", "--svg", str(square_path)])
+    elif portrait_only:
+        command.extend(["--preset", "3x4", "--svg", str(portrait_path)])
     elif aspect == "2.35:1" and square_path:
         command.extend(["--preset", "wechat", "--top", str(banner_path), "--square", str(square_path)])
+        if portrait_path:
+            command.extend(["--portrait", str(portrait_path)])
+        else:
+            command.append("--no-portrait")
     else:
         command.extend(["--preset", single_preset, "--svg", str(banner_path)])
     command.extend(["--slug", slug, "--out-dir", str(out_dir)])
@@ -701,13 +778,15 @@ def build_pipeline(spec_path: Path, out_dir: Path, aspect: str | None = None,
     return {
         "layout": "pipeline",
         "aspect": aspect,
-        "banner_viewbox": f"{banner_w}x{banner_h}" if not square_only else None,
+        "banner_viewbox": f"{banner_w}x{banner_h}" if build_banner else None,
         "slug": slug,
-        "banner_svg": str(banner_path) if not square_only else None,
+        "banner_svg": str(banner_path) if build_banner else None,
         "square_svg": str(square_path) if square_path else None,
+        "portrait_svg": str(portrait_path) if portrait_path else None,
         "content_width": round(content_w, 1),
         "content_height": content_h,
         "square_scale": scale,
+        "portrait_scale": portrait_scale,
         "warnings": warnings,
         "render_hint": shlex.join(command),
     }
@@ -715,20 +794,24 @@ def build_pipeline(spec_path: Path, out_dir: Path, aspect: str | None = None,
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Build horizontal (2.35:1 / 1.91:1 / 16:9) and optional 1:1 SVGs for the pipeline layout."
+        description="Build horizontal (2.35:1 / 1.91:1 / 16:9), 1:1, and 3:4 SVGs for the pipeline layout."
     )
     parser.add_argument("--spec", required=True, help="Path to cover specification JSON.")
     parser.add_argument(
         "--aspect",
         choices=list(ASPECT_GEOMETRY.keys()),
-        help="Horizontal aspect ratio (overrides spec.aspect, default: 2.35:1).",
+        help="Target aspect ratio (overrides spec.aspect, default: 2.35:1).",
     )
     parser.add_argument("--no-square", action="store_true", help="Skip generating the 1:1 square SVG.")
+    parser.add_argument("--no-portrait", action="store_true", help="Skip generating the 3:4 portrait SVG.")
     parser.add_argument("--slug", help="Override output slug (defaults to spec.slug).")
     parser.add_argument("--out-dir", default=DEFAULT_OUT_DIR, help=f"Output dir (default: {DEFAULT_OUT_DIR}).")
     args = parser.parse_args()
 
-    result = build_pipeline(Path(args.spec), Path(args.out_dir), args.aspect, args.slug, args.no_square)
+    result = build_pipeline(
+        Path(args.spec), Path(args.out_dir), args.aspect, args.slug,
+        no_square=args.no_square, no_portrait=args.no_portrait,
+    )
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

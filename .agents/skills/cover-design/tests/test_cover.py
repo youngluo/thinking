@@ -33,11 +33,12 @@ class CoverTests(unittest.TestCase):
             return render.run(render.parse_args(), self.work)
 
     def test_aspects_coexist(self):
-        for aspect in ("2.35:1", "16:9", "1.91:1"):
+        for aspect in ("2.35:1", "16:9", "1.91:1", "3:4"):
             build_pipeline(SPEC, self.out, aspect, no_square=aspect != "2.35:1")
         self.assertEqual(
             {p.name: ET.parse(p).getroot().get("viewBox") for p in self.out.glob("*.svg")},
             {"frontend-build-2.35x1.svg": "0 0 1800 766", "frontend-build-1x1.svg": "0 0 1000 1000",
+             "frontend-build-3x4.svg": "0 0 1200 1600",
              "frontend-build-16x9.svg": "0 0 1800 1012", "frontend-build-og.svg": "0 0 1800 942"},
         )
 
@@ -142,6 +143,108 @@ class CoverTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "screenshot"):
             self.step("finalize")
 
+    def test_portrait_pipeline_layout_and_options(self):
+        result = build_pipeline(SPEC, self.out, "3:4")
+        self.assertIsNone(result["banner_svg"])
+        self.assertIsNone(result["square_svg"])
+        self.assertTrue(result["portrait_svg"])
+        self.assertIn("--preset 3x4", result["render_hint"])
+        root = ET.parse(result["portrait_svg"]).getroot()
+        self.assertEqual(root.get("viewBox"), "0 0 1200 1600")
+        xml = Path(result["portrait_svg"]).read_text(encoding="utf-8")
+        for marker in ('id="editorialColumn"', 'id="pipelineDiagram"', 'id="plane01"', 'id="callout01"'):
+            self.assertIn(marker, xml)
+
+        no_portrait_res = build_pipeline(SPEC, self.out, "2.35:1", slug="no-port", no_portrait=True)
+        self.assertIsNone(no_portrait_res["portrait_svg"])
+        self.assertIn("--no-portrait", no_portrait_res["render_hint"])
+
+        override = self.work / "override.json"
+        override.write_text(json.dumps({
+            "slug": "override-3x4",
+            "title": ["超宽标题测试", "Super Wide Portrait Title"],
+            "portrait_scale": 1.8,
+            "stages": [{"zh": "解析", "en": "Parse", "color": "#136EAE"}],
+        }))
+        override_res = build_pipeline(override, self.out, "3:4")
+        self.assertEqual(override_res["portrait_scale"], 1.8)
+        self.assertTrue(any("clipped" in w for w in override_res["warnings"]))
+
+        no_stages = self.work / "no-stages.json"
+        no_stages.write_text(json.dumps({
+            "slug": "minimal-3x4",
+            "eyebrow": "专题",
+            "title": ["无阶段居中"],
+            "chips": [{"label": "Core", "color": "#0070F3"}],
+        }))
+        minimal_res = build_pipeline(no_stages, self.out, "3:4")
+        minimal_xml = Path(minimal_res["portrait_svg"]).read_text(encoding="utf-8")
+        self.assertIn('id="editorialColumn"', minimal_xml)
+        self.assertNotIn('id="pipelineDiagram"', minimal_xml)
+
+    def test_standalone_3x4_and_cli_validation(self):
+        info = self.step("prepare", "--spec", SPEC, "--preset", "3x4")
+        self.assertEqual((info["preset"], info["width"], info["height"]), ("3x4", 1200, 1600))
+        with patch.object(render, "run_chrome", side_effect=lambda *args: self.raw.write_bytes(b"p")):
+            cap = self.step("chrome")
+            self.assertEqual((cap["width"], cap["height"]), (2400, 3200))
+        with patch.object(render, "get_image_dimensions", return_value=(2400, 3200)), \
+                patch.object(render, "run_finalize") as export:
+            self.step("finalize")
+            self.assertEqual(export.call_count, 1)
+
+        with self.assertRaisesRegex(SystemExit, "only supported with --preset wechat"):
+            self.step("prepare", "--spec", SPEC, "--preset", "16x9", "--no-portrait")
+        with self.assertRaisesRegex(SystemExit, "only supported with --preset wechat"):
+            self.step("prepare", "--svg", ROOT / "examples/chrome-rendering-cover.svg",
+                      "--preset", "square", "--portrait", ROOT / "examples/chrome-rendering-cover-1x1.svg")
+        with self.assertRaisesRegex(SystemExit, "Cannot combine --portrait with --no-portrait"):
+            self.step("prepare", "--preset", "wechat",
+                      "--top", ROOT / "examples/chrome-rendering-cover.svg",
+                      "--square", ROOT / "examples/chrome-rendering-cover-1x1.svg",
+                      "--portrait", ROOT / "examples/chrome-rendering-cover-1x1.svg",
+                      "--no-portrait")
+
+    def test_wechat_companion_3x4_prepare_and_integrity(self):
+        portrait_raw = self.work / "cover-render-3x4-raw.png"
+        info = self.step("prepare", "--spec", SPEC, "--preset", "wechat")
+        self.assertIn("portrait_html", info)
+        self.assertEqual((info["portrait_width"], info["portrait_height"]), (1200, 1600))
+        self.assertTrue(Path(info["html"]).is_file())
+        self.assertTrue(Path(info["portrait_html"]).is_file())
+
+        def fake_chrome(args, html_path, raw_path, width, height):
+            Path(raw_path).write_bytes(f"{width}x{height}".encode())
+
+        with patch.object(render, "run_chrome", side_effect=fake_chrome):
+            cap = self.step("chrome")
+        self.assertIn("portrait_raw_png", cap)
+        self.assertEqual((cap["portrait_width"], cap["portrait_height"]), (2400, 3200))
+
+        def fake_dims(path):
+            return (2400, 3200) if Path(path).name == "cover-render-3x4-raw.png" else (4000, 5766)
+
+        with patch.object(render, "get_image_dimensions", side_effect=fake_dims), \
+                patch.object(render, "run_finalize") as export:
+            self.step("finalize")
+            self.assertEqual(export.call_args.kwargs["portrait_raw_path"], portrait_raw)
+
+        # Dimension mismatch on companion 3:4 raw screenshot is rejected.
+        with patch.object(render, "get_image_dimensions",
+                          side_effect=lambda p: (100, 100) if Path(p).name == "cover-render-3x4-raw.png" else (4000, 5766)), \
+                self.assertRaisesRegex(SystemExit, "3:4 screenshot dimensions"):
+            self.step("finalize")
+
+        # Tampering with portrait HTML invalidates the prepared job.
+        Path(info["portrait_html"]).write_text("<html>tampered</html>")
+        with self.assertRaisesRegex(SystemExit, "3:4 HTML"):
+            self.step("chrome")
+
+        # --no-portrait skips companion 3:4 files and metadata.
+        no_p_info = self.step("prepare", "--spec", SPEC, "--preset", "wechat", "--no-portrait")
+        self.assertNotIn("portrait_html", no_p_info)
+        self.assertFalse((self.work / "cover-render-3x4.html").exists())
+
     def test_changed_job_rejected(self):
         info = self.step("prepare", "--spec", SPEC)
         with self.assertRaisesRegex(SystemExit, "width"):
@@ -172,3 +275,17 @@ class CoverTests(unittest.TestCase):
             self.assertLess(rgb(x, 877)[0], 4)
             for edge, bleed in ((850, 860), (883, 877)):
                 self.assertLessEqual(max(abs(a - b) for a, b in zip(rgb(x, edge), rgb(x, bleed))), 3)
+
+    @unittest.skipUnless(os.getenv("COVER_TEST_CHROME") == "1", "requires Chrome, ffmpeg and sips")
+    def test_wechat_spec_outputs_bundle_and_3x4(self):
+        qa_dir = self.work / "qa"
+        result = self.step("all", "--preset", "wechat", "--spec", SPEC, "--inspect-dir", qa_dir)
+        self.assertEqual((result["width"], result["height"]), (2000, 2883))
+        self.assertIn("portrait", result)
+        self.assertEqual((result["portrait"]["width"], result["portrait"]["height"]), (1200, 1600))
+        self.assertTrue(Path(result["output_png"]).is_file())
+        self.assertTrue(Path(result["portrait"]["output_png"]).is_file())
+        copied = {Path(p).name for p in result["copied_svgs"]}
+        self.assertEqual(copied, {"frontend-build-2.35x1.svg", "frontend-build-1x1.svg", "frontend-build-3x4.svg"})
+        crops = {Path(p).name for p in result["inspect_files"]}
+        self.assertEqual(crops, {"detail-crop.png", "seam-crop.png", "portrait-detail-crop.png"})
