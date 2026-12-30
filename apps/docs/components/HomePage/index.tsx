@@ -1,20 +1,26 @@
 import type { FC } from 'react'
 import { useMemo } from 'react'
-import { usePages, withBase } from '@rspress/core/runtime'
+import { isProduction, usePages, withBase } from '@rspress/core/runtime'
 import './index.css'
 
 type LatestArticle = {
   title: string
   href: string
+  category: string
   createdAt: string
   dateTime: string
   createdAtMs: number
+  isDraft: boolean
 }
 
 const CURRENT_YEAR = new Date().getFullYear()
 const CREATED_AT_TIMEZONE = '+08:00'
 const LATEST_ARTICLE_LIMIT = 12
 const ARTICLE_ROUTE_PREFIXES = ['/experiences/', '/ai/'] as const
+const ARTICLE_SECTION_LABELS: Record<string, string> = {
+  experiences: '前端',
+  ai: 'AI',
+}
 
 function compareDesc(a: string, b: string) {
   if (a === b) {
@@ -29,9 +35,7 @@ function getCreatedAtMeta(createdAt: unknown) {
     return undefined
   }
 
-  const createdAtMs = Date.parse(
-    `${createdAt.replace(' ', 'T')}${CREATED_AT_TIMEZONE}`
-  )
+  const createdAtMs = Date.parse(`${createdAt.replace(' ', 'T')}${CREATED_AT_TIMEZONE}`)
 
   if (Number.isNaN(createdAtMs)) {
     return undefined
@@ -44,16 +48,27 @@ function getCreatedAtMeta(createdAt: unknown) {
   }
 }
 
+function getArticleCategory(routePath: string) {
+  const segments = routePath.split('/').filter(Boolean)
+  const section = segments[0] ?? ''
+  const sectionLabel = ARTICLE_SECTION_LABELS[section] ?? section
+
+  if (segments.length >= 3 && segments[1]) {
+    const groupLabel = segments[1].replace(/_/g, ' ')
+    return `${sectionLabel} · ${groupLabel}`
+  }
+
+  return sectionLabel
+}
+
 export const HomePage: FC = () => {
   const { pages } = usePages()
+  const showDraftBadge = !isProduction()
+
   const latestArticles = useMemo(() => {
     return pages
-      .filter((page) =>
-        ARTICLE_ROUTE_PREFIXES.some((prefix) =>
-          page.routePath.startsWith(prefix)
-        )
-      )
-      .map((page) => {
+      .filter(page => ARTICLE_ROUTE_PREFIXES.some(prefix => page.routePath.startsWith(prefix)))
+      .map(page => {
         const createdAt = getCreatedAtMeta(page.frontmatter.createdAt)
 
         if (!createdAt) {
@@ -63,6 +78,8 @@ export const HomePage: FC = () => {
         return {
           title: page.title,
           href: withBase(`${page.routePath}.html`),
+          category: getArticleCategory(page.routePath),
+          isDraft: showDraftBadge && page.frontmatter.draft === true,
           ...createdAt,
         }
       })
@@ -75,7 +92,7 @@ export const HomePage: FC = () => {
         return compareDesc(a.href, b.href)
       })
       .slice(0, LATEST_ARTICLE_LIMIT)
-  }, [pages])
+  }, [pages, showDraftBadge])
 
   return (
     <main className="thinking-home">
@@ -83,39 +100,44 @@ export const HomePage: FC = () => {
         <header className="thinking-home__header">
           <div className="thinking-home__masthead">
             <div className="thinking-home__identity">
-              <h1 className="thinking-home__eyebrow">Aliang&apos;s thinking</h1>
-              <p className="thinking-home__intro">我叫阿良，一名前端爱好者。</p>
+              <div className="thinking-home__brand">
+                <img
+                  className="thinking-home__logo"
+                  src={withBase('/logo.svg')}
+                  alt=""
+                  width={36}
+                  height={36}
+                />
+                <h1 className="thinking-home__eyebrow">前端边界</h1>
+              </div>
+              <p className="thinking-home__intro">探索前端架构、工程实践与 AI Agent 的技术边界。</p>
             </div>
             <nav className="thinking-home__links" aria-label="常用入口">
-              <a href={withBase('/experiences/架构/如何理解前端架构.html')}>
-                Blog
-              </a>
+              <a href={withBase('/experiences/架构/如何理解前端架构.html')}>Blog</a>
               <a href="https://github.com/youngluo">GitHub</a>
+              <a href={withBase('/rss.xml')}>RSS</a>
             </nav>
           </div>
         </header>
 
-        <section
-          className="thinking-home__panel"
-          aria-labelledby="thinking-home-latest-title"
-        >
-          <h2
-            className="thinking-home__panel-title"
-            id="thinking-home-latest-title"
-          >
+        <section className="thinking-home__panel" aria-labelledby="thinking-home-latest-title">
+          <h2 className="thinking-home__panel-title" id="thinking-home-latest-title">
             最新文章
           </h2>
           <ol className="thinking-home__latest-list">
-            {latestArticles.map((article) => (
+            {latestArticles.map(article => (
               <li key={article.href}>
                 <a className="thinking-home__latest-link" href={article.href}>
-                  <time
-                    className="thinking-home__latest-date"
-                    dateTime={article.dateTime}
-                  >
-                    {article.createdAt}
-                  </time>
-                  <span className="thinking-home__latest-title">
+                  <div className="thinking-home__latest-meta">
+                    <time className="thinking-home__latest-date" dateTime={article.dateTime}>
+                      {article.createdAt}
+                    </time>
+                    {article.category && (
+                      <span className="thinking-home__latest-category">{article.category}</span>
+                    )}
+                    {article.isDraft && <span className="thinking-home__latest-draft">草稿</span>}
+                  </div>
+                  <span className="thinking-home__latest-title" title={article.title}>
                     {article.title}
                   </span>
                 </a>
@@ -125,7 +147,7 @@ export const HomePage: FC = () => {
         </section>
 
         <footer className="thinking-home__footer">
-          <span>© {CURRENT_YEAR} 我叫阿良</span>
+          <span>© {CURRENT_YEAR} 前端边界</span>
         </footer>
       </div>
     </main>

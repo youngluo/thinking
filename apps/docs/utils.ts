@@ -1,14 +1,22 @@
 import { existsSync, readFileSync, readdirSync } from 'fs'
 import { dirname, join, relative, sep } from 'path'
+import {
+  encodeRoutePath,
+  getRouteUrl,
+  getSiteUrl,
+  sanitizeRoutePath,
+  toPublicRoutePath,
+} from './config/seo'
 
-export const DOCS_ROOT = dirname(
-  decodeURIComponent(new URL(import.meta.url).pathname)
-)
+export { encodeRoutePath, getRouteUrl, getSiteUrl, sanitizeRoutePath, toPublicRoutePath }
+
+export const DOCS_ROOT = dirname(decodeURIComponent(new URL(import.meta.url).pathname))
 export const EXPERIENCES_PATH = 'experiences'
 export const AI_PATH = 'ai'
 export const CODE_PATH = 'code'
 export const INTERVIEW_PATH = 'interview'
 const CONTENT_PATHS = [EXPERIENCES_PATH, AI_PATH, CODE_PATH, INTERVIEW_PATH]
+const PUBLIC_CONTENT_PATHS = [EXPERIENCES_PATH, AI_PATH]
 
 type MarkdownMeta = {
   order?: number
@@ -39,21 +47,6 @@ export type SidebarItem =
       collapsed: boolean
     }
 
-export function getSiteUrl(siteOrigin: string, pathname = '') {
-  return `${siteOrigin}${toPublicRoutePath(pathname).replace(/^\//, '')}`
-}
-
-export function getRouteUrl(siteOrigin: string, routePath: string) {
-  if (routePath === '/') {
-    return getSiteUrl(siteOrigin)
-  }
-
-  return getSiteUrl(
-    siteOrigin,
-    routePath.endsWith('.html') ? routePath : `${routePath}.html`
-  )
-}
-
 export function getFirstLink(sidebars: SidebarItem[], fallback = '/') {
   const item = sidebars[0]
 
@@ -68,14 +61,6 @@ export function getFirstLink(sidebars: SidebarItem[], fallback = '/') {
   return item.items[0]?.link ?? fallback
 }
 
-function sanitizeRoutePath(pathname: string) {
-  return pathname.replace(/\s+/g, '_')
-}
-
-function toPublicRoutePath(pathname: string) {
-  return sanitizeRoutePath(pathname)
-}
-
 const MARKDOWN_EXTENSIONS = ['.md', '.mdx'] as const
 
 function getMarkdownFiles(dir: string): string[] {
@@ -83,7 +68,7 @@ function getMarkdownFiles(dir: string): string[] {
     return []
   }
 
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+  return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
     const filePath = join(dir, entry.name)
 
     if (entry.isDirectory()) {
@@ -94,13 +79,11 @@ function getMarkdownFiles(dir: string): string[] {
       return []
     }
 
-    return MARKDOWN_EXTENSIONS.some((ext) => entry.name.endsWith(ext))
-      ? [filePath]
-      : []
+    return MARKDOWN_EXTENSIONS.some(ext => entry.name.endsWith(ext)) ? [filePath] : []
   })
 }
 
-function toRoutePath(filePath: string) {
+export function toRoutePath(filePath: string) {
   return `/${relative(DOCS_ROOT, filePath)
     .split(sep)
     .join('/')
@@ -114,9 +97,7 @@ function parseMarkdownMeta(content: string): MarkdownMeta {
     return {}
   }
 
-  const order = frontmatter[1].match(
-    /^order:\s*['"]?(-?\d+(?:\.\d+)?)['"]?\s*$/m
-  )
+  const order = frontmatter[1].match(/^order:\s*['"]?(-?\d+(?:\.\d+)?)['"]?\s*$/m)
   const createdAt = frontmatter[1].match(/^createdAt:\s*['"]?(.+?)['"]?\s*$/m)
   const draft = frontmatter[1].match(/^draft:\s*(true|false)\s*$/m)
   const createdAtTime = createdAt
@@ -139,9 +120,7 @@ function isDraftMarkdownFile(filePath: string) {
 }
 
 function getPublishedMarkdownFiles(dir: string) {
-  return getMarkdownFiles(dir).filter(
-    (filePath) => !isDraftMarkdownFile(filePath)
-  )
+  return getMarkdownFiles(dir).filter(filePath => !isDraftMarkdownFile(filePath))
 }
 
 function getVisibleMarkdownFiles(dir: string, includeDraft = false) {
@@ -219,29 +198,24 @@ export function getGeneratedSidebar(
   options: GeneratedSidebarOptions = {}
 ): SidebarItem[] {
   const baseDir = join(DOCS_ROOT, path)
-  const pages = getVisibleMarkdownFiles(baseDir, options.includeDraft).map(
-    (filePath) => {
-      const meta = getMarkdownMeta(filePath)
-      const routePath = toPublicRoutePath(toRoutePath(filePath))
-      const relativePath = relative(baseDir, filePath).split(sep)
-      const text = relativePath.at(-1)!.replace(/\.(md|mdx)$/, '')
+  const pages = getVisibleMarkdownFiles(baseDir, options.includeDraft).map(filePath => {
+    const meta = getMarkdownMeta(filePath)
+    const routePath = toPublicRoutePath(toRoutePath(filePath))
+    const relativePath = relative(baseDir, filePath).split(sep)
+    const text = relativePath.at(-1)!.replace(/\.(md|mdx)$/, '')
 
-      return {
-        ...meta,
-        group: relativePath.length > 1 ? relativePath[0] : text,
-        link: routePath,
-        sidebarText:
-          options.includeDraft && meta.draft === true
-            ? `${text}（草稿）`
-            : text,
-        text,
-      }
+    return {
+      ...meta,
+      group: relativePath.length > 1 ? relativePath[0] : text,
+      link: routePath,
+      sidebarText: options.includeDraft && meta.draft === true ? `${text}（草稿）` : text,
+      text,
     }
-  )
+  })
 
   const groups = new Map<string, MarkdownPage[]>()
 
-  pages.forEach((page) => {
+  pages.forEach(page => {
     groups.set(page.group, [...(groups.get(page.group) || []), page])
   })
 
@@ -260,7 +234,7 @@ export function getGeneratedSidebar(
         text,
         collapsible: true,
         collapsed: true,
-        items: sortedItems.map((item) => ({
+        items: sortedItems.map(item => ({
           text: item.sidebarText,
           link: item.link,
         })),
@@ -268,20 +242,22 @@ export function getGeneratedSidebar(
     })
 }
 
-function getWhitespaceMarkdownFiles(includeDraft = false) {
-  return CONTENT_PATHS.flatMap((dir) =>
-    getVisibleMarkdownFiles(join(DOCS_ROOT, dir), includeDraft)
-  ).filter((filePath) => /\s/.test(toRoutePath(filePath)))
+export function getWhitespaceMarkdownFiles(includeDraft = false) {
+  const paths = includeDraft ? CONTENT_PATHS : PUBLIC_CONTENT_PATHS
+
+  return paths
+    .flatMap(dir => getVisibleMarkdownFiles(join(DOCS_ROOT, dir), includeDraft))
+    .filter(filePath => /\s/.test(toRoutePath(filePath)))
 }
 
 export function getWhitespaceMarkdownExcludePaths(includeDraft = false) {
-  return getWhitespaceMarkdownFiles(includeDraft).map((filePath) =>
+  return getWhitespaceMarkdownFiles(includeDraft).map(filePath =>
     relative(DOCS_ROOT, filePath).split(sep).join('/')
   )
 }
 
 export function getDraftMarkdownExcludePaths() {
-  return CONTENT_PATHS.flatMap((dir) => getMarkdownFiles(join(DOCS_ROOT, dir)))
+  return CONTENT_PATHS.flatMap(dir => getMarkdownFiles(join(DOCS_ROOT, dir)))
     .filter(isDraftMarkdownFile)
-    .map((filePath) => relative(DOCS_ROOT, filePath).split(sep).join('/'))
+    .map(filePath => relative(DOCS_ROOT, filePath).split(sep).join('/'))
 }

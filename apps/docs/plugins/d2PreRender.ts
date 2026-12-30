@@ -1,6 +1,6 @@
+import type { RspressPlugin } from '@rspress/core'
 import { createHash } from 'node:crypto'
 import { D2, type CompileOptions } from '@terrastruct/d2'
-import type { RspressPlugin } from '@rspress/core'
 
 type MarkdownNode = {
   type?: string
@@ -114,7 +114,8 @@ function getBlockCacheKey(
   code: string,
   options: CompileOptions,
   padX?: number,
-  maxHeight?: number
+  maxHeight?: number,
+  ariaLabel?: string
 ) {
   return createHash('sha256')
     .update(filePath)
@@ -126,6 +127,8 @@ function getBlockCacheKey(
     .update(String(padX ?? ''))
     .update('\0')
     .update(String(maxHeight ?? ''))
+    .update('\0')
+    .update(ariaLabel ?? '')
     .digest('hex')
 }
 
@@ -145,10 +148,7 @@ function getDiagramConfigOptions(config: unknown): CompileOptions {
   )
 }
 
-function areCompileOptionsEqual(
-  firstOptions: CompileOptions,
-  secondOptions: CompileOptions
-) {
+function areCompileOptionsEqual(firstOptions: CompileOptions, secondOptions: CompileOptions) {
   return JSON.stringify(firstOptions) === JSON.stringify(secondOptions)
 }
 
@@ -172,7 +172,7 @@ function addSvgPadX(svg: string, padX?: number) {
 
   const values = viewBox[1].trim().split(/\s+/).map(Number)
 
-  if (values.length !== 4 || values.some((value) => !Number.isFinite(value))) {
+  if (values.length !== 4 || values.some(value => !Number.isFinite(value))) {
     return svg
   }
 
@@ -182,10 +182,59 @@ function addSvgPadX(svg: string, padX?: number) {
 
   return svg
     .replace(viewBox[0], `viewBox="${nextViewBox}"`)
-    .replace(
-      /\bpreserveAspectRatio="[^"]+"/,
-      'preserveAspectRatio="xMidYMid meet"'
-    )
+    .replace(/\bpreserveAspectRatio="[^"]+"/, 'preserveAspectRatio="xMidYMid meet"')
+}
+
+function escapeHtmlAttr(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+}
+
+/**
+ * 从 D2 代码块 meta 或顶层 title 字段提取无障碍 aria-label。
+ */
+export function extractD2AriaLabel(code: string, meta?: string): string {
+  if (meta) {
+    const metaMatch = meta.match(/(?:^|\s)(?:alt|title)=(?:"([^"]+)"|'([^']+)')(?=\s|$)/)
+    const metaLabel = (metaMatch?.[1] ?? metaMatch?.[2] ?? '').trim()
+
+    if (metaLabel) {
+      return metaLabel
+    }
+  }
+
+  const mdTitleMatch = code.match(/^title:\s*\|md\s*\n([\s\S]*?)\n\|/m)
+
+  if (mdTitleMatch) {
+    const cleaned = mdTitleMatch[1]
+      .replace(/^\s*#+\s*/gm, '')
+      .replace(/[`*_~]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+
+    if (cleaned) {
+      return cleaned
+    }
+  }
+
+  const lineTitleMatch = code.match(/^title:\s*(.+)$/m)
+
+  if (lineTitleMatch) {
+    const raw = lineTitleMatch[1].trim()
+
+    if (raw && !raw.startsWith('|')) {
+      const cleaned = raw.replace(/^["']|["']$/g, '').trim()
+
+      if (cleaned) {
+        return cleaned
+      }
+    }
+  }
+
+  return '架构流程图'
 }
 
 function addSvgMaxHeight(svg: string, maxHeight?: number) {
@@ -228,11 +277,7 @@ function parseMaxHeight(meta?: string) {
   return Number.isFinite(value) && value > 0 ? value : undefined
 }
 
-function prepareD2Block(
-  code: string,
-  options: D2PreRenderOptions,
-  meta?: string
-): PreparedD2Block {
+function prepareD2Block(code: string, options: D2PreRenderOptions, meta?: string): PreparedD2Block {
   const { padX, maxHeight, prelude, ...d2Options } = options
   const content = code.trim()
 
@@ -257,11 +302,7 @@ async function compileD2(code: string, options: CompileOptions) {
   })
 }
 
-async function resolveCompileOptions(
-  code: string,
-  options: CompileOptions,
-  salt: string
-) {
+async function resolveCompileOptions(code: string, options: CompileOptions, salt: string) {
   const baseOptions = {
     ...options,
     salt,
@@ -289,15 +330,11 @@ async function resolveCompileOptions(
 
 function assertSafeSvg(svg: string, filePath: string, blockIndex: number) {
   if (!svg.trim().startsWith('<svg')) {
-    throw new Error(
-      `[d2] ${filePath} code block #${blockIndex} did not render an SVG`
-    )
+    throw new Error(`[d2] ${filePath} code block #${blockIndex} did not render an SVG`)
   }
 
   if (/<script[\s>]/i.test(svg) || /\son[a-z]+\s*=/i.test(svg)) {
-    throw new Error(
-      `[d2] ${filePath} code block #${blockIndex} rendered unsafe SVG content`
-    )
+    throw new Error(`[d2] ${filePath} code block #${blockIndex} rendered unsafe SVG content`)
   }
 }
 
@@ -309,6 +346,7 @@ async function renderD2(
   meta?: string
 ) {
   const prepared = prepareD2Block(code, options, meta)
+  const ariaLabel = extractD2AriaLabel(code, meta)
 
   try {
     const cacheKey = getBlockCacheKey(
@@ -316,7 +354,8 @@ async function renderD2(
       prepared.code,
       prepared.options,
       prepared.padX,
-      prepared.maxHeight
+      prepared.maxHeight,
+      ariaLabel
     )
     const cached = renderCache.get(cacheKey)
 
@@ -341,16 +380,14 @@ async function renderD2(
 
     assertSafeSvg(finalSvg, filePath, blockIndex)
 
-    const html = `<div class="d2-diagram" role="img">${finalSvg}</div>`
+    const html = `<div class="d2-diagram" role="img" aria-label="${escapeHtmlAttr(ariaLabel)}">${finalSvg}</div>`
     renderCache.set(cacheKey, html)
 
     return html
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
 
-    throw new Error(
-      `[d2] failed to render ${filePath} code block #${blockIndex}: ${message}`
-    )
+    throw new Error(`[d2] failed to render ${filePath} code block #${blockIndex}: ${message}`)
   }
 }
 
@@ -366,18 +403,10 @@ async function visitD2CodeBlocks(
     const code = node.value?.trim()
 
     if (!code) {
-      throw new Error(
-        `[d2] empty D2 code block in ${filePath} code block #${counter.value}`
-      )
+      throw new Error(`[d2] empty D2 code block in ${filePath} code block #${counter.value}`)
     }
 
-    const svg = await renderD2(
-      code,
-      options,
-      filePath,
-      counter.value,
-      node.meta
-    )
+    const svg = await renderD2(code, options, filePath, counter.value, node.meta)
 
     // MDX 不会像 Markdown 一样自动把 html 节点交给 rehype-raw 处理。
     if (filePath.endsWith('.mdx')) {
@@ -406,9 +435,7 @@ export function remarkD2PreRender(options: D2PreRenderOptions = {}) {
   }
 }
 
-export function d2PreRenderPlugin(
-  options: D2PreRenderOptions = {}
-): RspressPlugin {
+export function d2PreRenderPlugin(options: D2PreRenderOptions = {}): RspressPlugin {
   return {
     name: 'd2-pre-render',
     markdown: {
@@ -422,9 +449,7 @@ export function d2PreRenderPlugin(
       // `@terrastruct/d2` 在 Node 端用 worker_threads 起了一个常驻 WASM
       // worker，D2 类没有暴露 terminate()。构建结束后需要手动终止，
       // 否则事件循环会因为 worker 句柄无法退出。
-      const worker = (
-        d2 as unknown as { worker?: { terminate?: () => Promise<unknown> } }
-      ).worker
+      const worker = (d2 as unknown as { worker?: { terminate?: () => Promise<unknown> } }).worker
       await worker?.terminate?.()
     },
   }

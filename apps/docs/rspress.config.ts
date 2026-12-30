@@ -1,27 +1,25 @@
-import { transformerNotationErrorLevel } from '@shikijs/transformers'
-import { pluginNodePolyfill } from '@rsbuild/plugin-node-polyfill'
-import { pluginSitemap } from '@rspress/plugin-sitemap'
-import { defineConfig } from '@rspress/core'
-import { config as loadEnv } from 'dotenv'
+import type { D2PreRenderOptions } from './plugins/d2PreRender'
 import { dirname, join } from 'path'
 import { fileURLToPath } from 'url'
+import { pluginNodePolyfill } from '@rsbuild/plugin-node-polyfill'
+import { defineConfig } from '@rspress/core'
+import { transformerNotationErrorLevel } from '@shikijs/transformers'
+import { config as loadEnv } from 'dotenv'
+import { createSeoConfig } from './config/seo'
+import { d2PreRenderPlugin } from './plugins/d2PreRender'
+import { pluginImageZoom } from './plugins/imageZoom'
+import { pluginRoutePathRewrite } from './plugins/routePathRewrite'
+import { pluginSeoAssets } from './plugins/seoAssets'
 import {
-  type D2PreRenderOptions,
-  d2PreRenderPlugin,
-} from './plugins/d2PreRender'
-import {
-  getWhitespaceMarkdownExcludePaths,
-  getDraftMarkdownExcludePaths,
-  getGeneratedSidebar,
+  AI_PATH,
+  CODE_PATH,
   EXPERIENCES_PATH,
   INTERVIEW_PATH,
+  getDraftMarkdownExcludePaths,
   getFirstLink,
-  CODE_PATH,
-  AI_PATH,
+  getGeneratedSidebar,
+  getWhitespaceMarkdownExcludePaths,
 } from './utils'
-import { pluginRoutePathRewrite } from './plugins/routePathRewrite'
-import { pluginImageZoom } from './plugins/imageZoom'
-import { createSeoConfig } from './config/seo'
 
 const CONFIG_DIR = dirname(fileURLToPath(import.meta.url))
 
@@ -68,11 +66,9 @@ const d2PreRenderOptions: D2PreRenderOptions = {
   `,
 }
 
-const experiences = getGeneratedSidebar(
-  EXPERIENCES_PATH,
-  SIDEBAR_GROUP_ORDERS,
-  { includeDraft: INCLUDE_DRAFT }
-)
+const experiences = getGeneratedSidebar(EXPERIENCES_PATH, SIDEBAR_GROUP_ORDERS, {
+  includeDraft: INCLUDE_DRAFT,
+})
 const ai = getGeneratedSidebar(AI_PATH, SIDEBAR_GROUP_ORDERS, {
   includeDraft: INCLUDE_DRAFT,
 })
@@ -89,12 +85,14 @@ export default defineConfig({
   lang: 'zh',
   title: SEO.siteTitle,
   description: SEO.siteDescription,
+  llms: true,
+  icon: '/logo.svg',
+  logo: '/logo.svg',
+  logoText: SEO.siteTitle,
   head: [
     ...SEO.head,
     ...(UMAMI_SCRIPT_URL && UMAMI_WEBSITE_ID
-      ? [
-          `<script defer src="${UMAMI_SCRIPT_URL}" data-website-id="${UMAMI_WEBSITE_ID}"></script>`,
-        ]
+      ? [`<script defer src="${UMAMI_SCRIPT_URL}" data-website-id="${UMAMI_WEBSITE_ID}"></script>`]
       : []),
   ],
   route: {
@@ -103,21 +101,49 @@ export default defineConfig({
       'config/**',
       'doc_build/**',
       'plugins/**',
+      'public/**',
       'rspress.config.ts',
       'scripts/**',
       'theme/**',
       'utils.ts',
-      ...(IS_PROD ? ['code/**'] : []),
+      ...(IS_PROD ? ['code/**', 'interview/**'] : []),
       ...(IS_PROD ? getDraftMarkdownExcludePaths() : []),
       ...getWhitespaceMarkdownExcludePaths(INCLUDE_DRAFT),
     ],
   },
   themeConfig: {
     nav: [
-      { text: '前端', link: getFirstLink(experiences) },
-      { text: 'AI', link: getFirstLink(ai) },
-      ...(IS_PROD ? [] : [{ text: '代码笔记', link: getFirstLink(code) }]),
-      ...(IS_PROD ? [] : [{ text: '面试题', link: getFirstLink(interview) }]),
+      {
+        text: '前端',
+        link: getFirstLink(experiences),
+        activeMatch: '^/experiences/',
+      },
+      { text: 'AI', link: getFirstLink(ai), activeMatch: '^/ai/' },
+      ...(IS_PROD
+        ? []
+        : [
+            {
+              text: '代码笔记',
+              link: getFirstLink(code),
+              activeMatch: '^/code/',
+            },
+          ]),
+      ...(IS_PROD
+        ? []
+        : [
+            {
+              text: '面试题',
+              link: getFirstLink(interview),
+              activeMatch: '^/interview/',
+            },
+          ]),
+    ],
+    socialLinks: [
+      {
+        icon: 'github',
+        mode: 'link',
+        content: 'https://github.com/youngluo/thinking',
+      },
     ],
     sidebar: {
       '/experiences/': experiences,
@@ -131,29 +157,26 @@ export default defineConfig({
     plugins: [pluginNodePolyfill()],
     source: {
       define: {
-        'process.env.DOCS_GISCUS_REPO': JSON.stringify(
-          process.env.DOCS_GISCUS_REPO ?? ''
-        ),
-        'process.env.DOCS_GISCUS_REPO_ID': JSON.stringify(
-          process.env.DOCS_GISCUS_REPO_ID ?? ''
-        ),
-        'process.env.DOCS_GISCUS_CATEGORY': JSON.stringify(
-          process.env.DOCS_GISCUS_CATEGORY ?? ''
-        ),
+        'process.env.DOCS_GISCUS_REPO': JSON.stringify(process.env.DOCS_GISCUS_REPO ?? ''),
+        'process.env.DOCS_GISCUS_REPO_ID': JSON.stringify(process.env.DOCS_GISCUS_REPO_ID ?? ''),
+        'process.env.DOCS_GISCUS_CATEGORY': JSON.stringify(process.env.DOCS_GISCUS_CATEGORY ?? ''),
         'process.env.DOCS_GISCUS_CATEGORY_ID': JSON.stringify(
           process.env.DOCS_GISCUS_CATEGORY_ID ?? ''
         ),
       },
     },
+    ...(IS_PROD ? { performance: { buildCache: false } } : {}),
     dev: {
       lazyCompilation: false,
     },
   },
   plugins: [
-    pluginSitemap({
-      siteUrl: SEO.siteHomeUrl,
+    pluginSeoAssets({
+      siteOrigin: SEO.siteOrigin,
+      siteTitle: SEO.siteTitle,
+      siteDescription: SEO.siteDescription,
     }),
-    pluginRoutePathRewrite(),
+    pluginRoutePathRewrite({ includeDraft: INCLUDE_DRAFT }),
     pluginImageZoom({
       selector: '.rspress-doc .d2-diagram > svg',
     }),

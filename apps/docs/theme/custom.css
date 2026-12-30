@@ -1,3 +1,28 @@
+:root {
+  --rp-c-brand: #3b6cf5;
+  --rp-c-brand-dark: #2b5ce0;
+  --rp-c-brand-darker: #1f49bd;
+  --rp-c-brand-light: #4b7bff;
+  --rp-c-brand-lighter: #cad9ff;
+  --rp-c-brand-tint: #edf2fa;
+}
+
+.dark,
+.rp-dark {
+  --rp-c-brand: #4b7bff;
+  --rp-c-brand-light: #6e95ff;
+  --rp-c-brand-tint: rgb(75 123 255 / 16%);
+}
+
+.rspress-logo {
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgb(13 19 38 / 8%);
+}
+
+.dark .rspress-logo {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 14%);
+}
+
 .rp-table-scroll-container table th:first-child,
 .rp-table-scroll-container table td:first-child {
   white-space: nowrap;

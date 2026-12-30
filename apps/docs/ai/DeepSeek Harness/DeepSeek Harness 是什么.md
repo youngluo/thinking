@@ -1,8 +1,9 @@
 ---
-title: DeepSeek Harness 是什么
 createdAt: '2026-08-16 22:50'
 order: 1
 ---
+
+# DeepSeek Harness 是什么
 
 DeepSeek Harness 是一套用于构建和运行 AI Agent 的开源基础设施。模型给出判断和行动意图，Harness 为它接入工具、会话、执行环境和交互界面，让一次模型调用可以持续推进为完整任务。
 

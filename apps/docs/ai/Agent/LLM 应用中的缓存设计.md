@@ -1,6 +1,7 @@
 ---
 createdAt: '2026-07-25 15:00'
 order: 4
+description: '对比 Anthropic 与 OpenAI 的提示词缓存（Prompt Caching）规范与计费，并拆解 LLM 应用层结果缓存的设计策略。'
 ---
 
 # LLM 应用中的缓存设计

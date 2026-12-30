@@ -5,8 +5,8 @@
   color: #1a1c1c;
   background: #fff;
   font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
-    'Microsoft YaHei', sans-serif;
+    'PingFang SC', 'Hiragino Sans GB', 'Source Han Sans SC', 'Microsoft YaHei',
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   line-height: 1.75;
 }
 
@@ -34,7 +34,7 @@
 }
 
 .thinking-home__header {
-  padding: 32px 0 120px;
+  padding: 32px 0 112px;
 }
 
 .thinking-home__masthead {
@@ -46,23 +46,41 @@
 
 .thinking-home__identity {
   display: grid;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
+}
+
+.thinking-home__brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.thinking-home__logo {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  box-shadow:
+    0 1px 2px rgb(13 19 38 / 8%),
+    0 0 0 1px rgb(13 19 38 / 6%);
 }
 
 .thinking-home__eyebrow {
   margin: 0;
-  color: #000;
-  font-family: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
-  font-size: 34px;
+  color: #0d1326;
+  font-family:
+    'PingFang SC', 'Hiragino Sans GB', 'Source Han Sans SC', 'Microsoft YaHei',
+    -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 30px;
   font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 44px;
+  letter-spacing: 0.01em;
+  line-height: 40px;
 }
 
 .thinking-home__intro {
   margin: 0;
-  color: rgb(68 71 72 / 80%);
+  color: rgb(68 71 72 / 82%);
   font-size: 14px;
   font-weight: 400;
   line-height: 24px;
@@ -112,8 +130,9 @@
 
 .thinking-home__links a:focus-visible,
 .thinking-home__latest-link:focus-visible {
-  outline: 2px solid rgb(145 11 11 / 32%);
+  outline: 2px solid rgb(59 108 245 / 28%);
   outline-offset: 6px;
+  border-radius: 4px;
 }
 
 .thinking-home__panel {
@@ -135,7 +154,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 32px;
-  row-gap: 40px;
+  row-gap: 36px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -147,7 +166,7 @@
 
 .thinking-home__latest-link {
   display: grid;
-  gap: 4px;
+  gap: 5px;
   min-width: 0;
   color: inherit;
   text-decoration: none;
@@ -156,6 +175,14 @@
 
 .thinking-home__latest-link:hover {
   transform: translateX(4px);
+}
+
+.thinking-home__latest-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
 }
 
 .thinking-home__latest-date {
@@ -167,12 +194,32 @@
   white-space: nowrap;
 }
 
+.thinking-home__latest-category {
+  color: rgb(43 92 224 / 84%);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.thinking-home__latest-draft {
+  padding: 0 6px;
+  color: #8a5300;
+  background: #fff5cc;
+  border: 1px solid #f0d075;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
 .thinking-home__latest-title {
   overflow: hidden;
   color: #1a1c1c;
   font-size: 18px;
   font-weight: 500;
-  line-height: 32px;
+  line-height: 30px;
   text-overflow: ellipsis;
   white-space: nowrap;
   transition: color 180ms ease;
@@ -180,7 +227,7 @@
 
 .thinking-home__latest-link:hover .thinking-home__latest-title,
 .thinking-home__latest-link:focus-visible .thinking-home__latest-title {
-  color: var(--rp-c-brand, #0095ff);
+  color: var(--rp-c-brand, #3b6cf5);
 }
 
 .thinking-home__footer {
@@ -200,7 +247,7 @@
   }
 
   .thinking-home__header {
-    padding: 32px 0 88px;
+    padding: 32px 0 80px;
   }
 
   .thinking-home__masthead {
@@ -212,9 +259,15 @@
     order: 2;
   }
 
+  .thinking-home__logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
   .thinking-home__eyebrow {
-    font-size: 30px;
-    line-height: 38px;
+    font-size: 26px;
+    line-height: 36px;
   }
 
   .thinking-home__links {
