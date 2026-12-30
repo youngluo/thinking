@@ -1,6 +1,6 @@
 # 前端边界
 
-聚焦前端架构、工程化、React、Vue、TypeScript 与 AI Agent 实践的技术知识库与工具代码库。
+聚焦前端架构、全栈工程、React、Vue、TypeScript 与 AI Agent 实践的技术知识库与工具代码库。
 
 在线阅读：[前端边界](https://thinking.youngluo.com)
 

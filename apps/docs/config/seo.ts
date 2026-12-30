@@ -2,15 +2,17 @@ type HeadItem = string | [string, Record<string, string>]
 
 export const SITE_URL = 'https://thinking.youngluo.com'
 export const SITE_NAME = '前端边界'
-export const SITE_TAGLINE = '前端架构、工程化与 AI Agent 技术博客'
+export const SITE_TAGLINE = '前端架构、全栈工程与 AI Agent 技术博客'
 export const SITE_DESCRIPTION =
-  '前端边界，聚焦前端架构、工程化、React、Vue、TypeScript 与 AI Agent 实践。'
+  '前端边界，聚焦前端架构、全栈工程、React、Vue、TypeScript 与 AI Agent 实践。'
 export const AUTHOR_NAME = 'Young'
 export const AUTHOR_ALTERNATE_NAMES = ['youngluo']
 export const AUTHOR_URL = 'https://github.com/youngluo'
 export const REPO_URL = 'https://github.com/youngluo/thinking'
 export const LOGO_WIDTH = 1200
 export const LOGO_HEIGHT = 1200
+export const OG_IMAGE_WIDTH = 1200
+export const OG_IMAGE_HEIGHT = 630
 export const SECTION_LABELS: Record<string, string> = {
   experiences: '前端',
   ai: 'AI',
@@ -128,7 +130,7 @@ export function parseFrontmatterDateIso(value: unknown): string | undefined {
 export function createSeoConfig(basePath: string): SeoConfig {
   const siteOrigin = getSiteOrigin(basePath)
   const siteHomeUrl = getSiteUrl(siteOrigin)
-  const logoImageUrl = getSiteUrl(siteOrigin, '/logo.png')
+  const ogImageUrl = getSiteUrl(siteOrigin, '/og.png')
   const rssUrl = getSiteUrl(siteOrigin, '/rss.xml')
 
   return {
@@ -141,13 +143,13 @@ export function createSeoConfig(basePath: string): SeoConfig {
       ['meta', { name: 'theme-color', content: '#ffffff' }],
       ['meta', { property: 'og:site_name', content: SITE_NAME }],
       ['meta', { property: 'og:locale', content: 'zh_CN' }],
-      ['meta', { property: 'og:image', content: logoImageUrl }],
+      ['meta', { property: 'og:image', content: ogImageUrl }],
       ['meta', { property: 'og:image:alt', content: SITE_NAME }],
       ['meta', { property: 'og:image:type', content: 'image/png' }],
-      ['meta', { property: 'og:image:width', content: String(LOGO_WIDTH) }],
-      ['meta', { property: 'og:image:height', content: String(LOGO_HEIGHT) }],
-      ['meta', { name: 'twitter:card', content: 'summary' }],
-      ['meta', { name: 'twitter:image', content: logoImageUrl }],
+      ['meta', { property: 'og:image:width', content: String(OG_IMAGE_WIDTH) }],
+      ['meta', { property: 'og:image:height', content: String(OG_IMAGE_HEIGHT) }],
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+      ['meta', { name: 'twitter:image', content: ogImageUrl }],
       ['meta', { name: 'twitter:image:alt', content: SITE_NAME }],
       [
         'link',
@@ -184,6 +186,7 @@ export function buildPageJsonLd(params: PageJsonLdInput): Record<string, unknown
 
   const siteHomeUrl = getSiteUrl(siteOrigin)
   const logoImageUrl = getSiteUrl(siteOrigin, '/logo.png')
+  const ogImageUrl = getSiteUrl(siteOrigin, '/og.png')
   const personId = `${siteHomeUrl}#person`
   const organizationId = `${siteHomeUrl}#organization`
   const websiteId = `${siteHomeUrl}#website`
@@ -289,7 +292,7 @@ export function buildPageJsonLd(params: PageJsonLdInput): Record<string, unknown
         '@type': 'WebPage',
         '@id': pageUrl,
       },
-      image: logoImageUrl,
+      image: ogImageUrl,
       inLanguage: 'zh-CN',
       author: {
         '@id': personId,

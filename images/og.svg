@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="paper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAFCFF" />
+      <stop offset="60%" stop-color="#F2F6FD" />
+      <stop offset="100%" stop-color="#E7EFFB" />
+    </linearGradient>
+    <linearGradient id="logoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#EEF3FC" />
+    </linearGradient>
+    <linearGradient id="logoNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#19223E" />
+      <stop offset="100%" stop-color="#0D1326" />
+    </linearGradient>
+    <linearGradient id="logoAccent" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2D46EB" />
+      <stop offset="100%" stop-color="#4B7BFF" />
+    </linearGradient>
+    <linearGradient id="ridgeBack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94A8C7" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#94A8C7" stop-opacity="0.02" />
+    </linearGradient>
+    <linearGradient id="ridgeFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3B6CF5" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#3B6CF5" stop-opacity="0.01" />
+    </linearGradient>
+    <filter id="tileShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0D1326" flood-opacity="0.10" />
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0D1326" flood-opacity="0.06" />
+    </filter>
+    <style>
+      .sans {
+        font-family: 'PingFang SC', 'Hiragino Sans GB', 'Source Han Sans SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, sans-serif;
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#paper)" />
+
+  <!-- Subtle architectural dot matrix on right -->
+  <g fill="#64748B" opacity="0.11">
+    <circle cx="880" cy="96" r="2" /><circle cx="928" cy="96" r="2" /><circle cx="976" cy="96" r="2" /><circle cx="1024" cy="96" r="2" /><circle cx="1072" cy="96" r="2" /><circle cx="1120" cy="96" r="2" />
+    <circle cx="880" cy="144" r="2" /><circle cx="928" cy="144" r="2" /><circle cx="976" cy="144" r="2" /><circle cx="1024" cy="144" r="2" /><circle cx="1072" cy="144" r="2" /><circle cx="1120" cy="144" r="2" />
+    <circle cx="880" cy="192" r="2" /><circle cx="928" cy="192" r="2" /><circle cx="976" cy="192" r="2" /><circle cx="1024" cy="192" r="2" /><circle cx="1072" cy="192" r="2" /><circle cx="1120" cy="192" r="2" />
+    <circle cx="880" cy="240" r="2" /><circle cx="928" cy="240" r="2" /><circle cx="976" cy="240" r="2" /><circle cx="1024" cy="240" r="2" /><circle cx="1072" cy="240" r="2" /><circle cx="1120" cy="240" r="2" />
+  </g>
+
+  <!-- Minimalist ink mountain silhouette echoing the homepage -->
+  <path
+    d="M 380 630 Q 470 572 560 518 Q 635 462 708 426 Q 748 408 796 446 Q 890 368 986 312 Q 1038 282 1106 346 Q 1152 382 1200 398 L 1200 630 Z"
+    fill="url(#ridgeBack)"
+  />
+  <path
+    d="M 380 630 Q 470 572 560 518 Q 635 462 708 426 Q 748 408 796 446 Q 890 368 986 312 Q 1038 282 1106 346 Q 1152 382 1200 398"
+    fill="none"
+    stroke="#64748B"
+    stroke-opacity="0.28"
+    stroke-width="1.5"
+  />
+  <path
+    d="M 650 630 Q 758 518 866 472 Q 912 454 962 496 Q 1054 432 1146 404 Q 1178 394 1200 408 L 1200 630 Z"
+    fill="url(#ridgeFront)"
+  />
+  <path
+    d="M 650 630 Q 758 518 866 472 Q 912 454 962 496 Q 1054 432 1146 404 Q 1178 394 1200 408"
+    fill="none"
+    stroke="#3B6CF5"
+    stroke-opacity="0.24"
+    stroke-width="1.5"
+  />
+
+  <!-- Brand mark tile -->
+  <g transform="translate(92 128)" filter="url(#tileShadow)">
+    <rect width="88" height="88" rx="22" fill="url(#logoBg)" stroke="#D9E2F2" stroke-width="1.5" />
+    <g transform="scale(0.088)">
+      <path
+        fill="url(#logoNavy)"
+        d="M 280 264 H 500 A 22 22 0 0 1 522 286 V 410 A 70 70 0 0 0 592 480 H 716 A 22 22 0 0 1 738 502 V 722 A 44 44 0 0 1 694 766 H 280 A 44 44 0 0 1 236 722 V 308 A 44 44 0 0 1 280 264 Z"
+      />
+      <rect x="558" y="206" width="238" height="238" rx="34" fill="url(#logoAccent)" />
+    </g>
+  </g>
+
+  <!-- Brand title -->
+  <text x="206" y="194" class="sans" font-size="62" font-weight="700" fill="#0D1326" letter-spacing="1.5">前端边界</text>
+
+  <!-- Subtitle -->
+  <text x="92" y="294" class="sans" font-size="29" font-weight="400" fill="#444748" letter-spacing="0.4">探索前端架构、全栈工程与 AI Agent 的技术边界</text>
+
+  <!-- Concept pills -->
+  <g transform="translate(92 346)">
+    <rect x="0" y="0" width="132" height="44" rx="22" fill="#EDF2FA" stroke="#CAD9FF" stroke-width="1.5" />
+    <text x="66" y="29" class="sans" font-size="20" font-weight="500" fill="#2B5CE0" text-anchor="middle">前端架构</text>
+
+    <rect x="148" y="0" width="132" height="44" rx="22" fill="#EDF2FA" stroke="#CAD9FF" stroke-width="1.5" />
+    <text x="214" y="29" class="sans" font-size="20" font-weight="500" fill="#2B5CE0" text-anchor="middle">全栈工程</text>
+
+    <rect x="296" y="0" width="136" height="44" rx="22" fill="#EDF2FA" stroke="#CAD9FF" stroke-width="1.5" />
+    <text x="364" y="29" class="sans" font-size="20" font-weight="500" fill="#2B5CE0" text-anchor="middle">AI Agent</text>
+  </g>
+
+  <!-- Footer line & domain -->
+  <line x1="92" y1="504" x2="460" y2="504" stroke="#CBD5E1" stroke-width="1" />
+  <text x="92" y="544" class="mono" font-size="20" font-weight="500" fill="#64748B" letter-spacing="0.5">thinking.youngluo.com</text>
+</svg>

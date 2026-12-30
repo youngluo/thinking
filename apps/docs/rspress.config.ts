@@ -151,7 +151,8 @@ export default defineConfig({
       ...(IS_PROD ? {} : { '/code/': code }),
       ...(IS_PROD ? {} : { '/interview/': interview }),
     },
-    // lastUpdated: true,
+    lastUpdated: true,
+    llmsUI: false,
   },
   builderConfig: {
     plugins: [pluginNodePolyfill()],
