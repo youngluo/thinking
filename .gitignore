@@ -20,3 +20,7 @@ apps/docs/code/
 !.vscode/settings.json
 .idea
 .pnpm-store/
+
+# Python
+__pycache__/
+*.py[cod]

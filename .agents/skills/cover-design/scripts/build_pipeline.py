@@ -301,18 +301,6 @@ def render_defs(canvas: dict[str, Any], width: int, height: int, is_square: bool
         for off, col in normalize_bg_stops(canvas)
     )
 
-    top_bar = canvas.get("top_bar")
-    top_bar_def = ""
-    if top_bar and top_bar.get("stops"):
-        tb_stops = "\n".join(
-            f'      <stop offset="{s["offset"]}" stop-color="{s["color"]}" />'
-            for s in top_bar["stops"]
-        )
-        top_bar_def = f"""
-    <linearGradient id="topBarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-{tb_stops}
-    </linearGradient>"""
-
     extra_block = f"\n{extra_defs.strip()}" if extra_defs.strip() else ""
     banner_defs = ""
     if not is_square:
@@ -358,7 +346,7 @@ def render_defs(canvas: dict[str, Any], width: int, height: int, is_square: bool
     return f"""  <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
 {bg_stops}
-    </linearGradient>{top_bar_def}
+    </linearGradient>
 
     <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1.2" fill="{dot_color}" fill-opacity="{dot_opacity}" />
@@ -385,14 +373,6 @@ def render_defs(canvas: dict[str, Any], width: int, height: int, is_square: bool
       </feMerge>
     </filter>{banner_defs}{extra_block}
   </defs>"""
-
-
-def render_top_bar(canvas: dict[str, Any], width: int, is_square: bool) -> str:
-    top_bar = canvas.get("top_bar")
-    if not top_bar or not top_bar.get("stops"):
-        return ""
-    h = top_bar.get("height_square", 6) if is_square else top_bar.get("height_banner", 5)
-    return f'\n  <rect x="0" y="0" width="{width}" height="{h}" fill="url(#topBarGrad)" />'
 
 
 def stage_y_positions(count: int) -> list[int]:
@@ -661,7 +641,7 @@ def build_pipeline(spec_path: Path, out_dir: Path, aspect: str | None = None,
 
   <!-- 1. Background -->
   <rect width="{banner_w}" height="{banner_h}" fill="url(#bgGrad)" />
-  <rect width="{banner_w}" height="{banner_h}" fill="url(#dotGrid)" mask="url(#gridMask)" />{render_top_bar(canvas, banner_w, is_square=False)}
+  <rect width="{banner_w}" height="{banner_h}" fill="url(#dotGrid)" mask="url(#gridMask)" />
 
 {banner_body}
 </svg>
@@ -689,7 +669,7 @@ def build_pipeline(spec_path: Path, out_dir: Path, aspect: str | None = None,
 
   <!-- 1. Background -->
   <rect width="1000" height="1000" fill="url(#bgGrad)" />
-  <rect width="1000" height="1000" fill="url(#dotGrid)" mask="url(#gridMask)" />{render_top_bar(canvas, 1000, is_square=True)}
+  <rect width="1000" height="1000" fill="url(#dotGrid)" mask="url(#gridMask)" />
 
   <!-- 2. Exact #editorialColumn scaled {scale:.2f}x and optically centered -->
   <g id="editorialColumn" transform="translate({tx:g}, {ty:g}) scale({scale:.2f}) translate(-84, -{top_y:g})">
@@ -750,7 +730,7 @@ def build_pipeline(spec_path: Path, out_dir: Path, aspect: str | None = None,
 
   <!-- 1. Background -->
   <rect width="1200" height="1600" fill="url(#bgGrad)" />
-  <rect width="1200" height="1600" fill="url(#dotGrid)" mask="url(#gridMask)" />{render_top_bar(canvas, 1200, is_square=True)}
+  <rect width="1200" height="1600" fill="url(#dotGrid)" mask="url(#gridMask)" />
 
 {portrait_body}
 </svg>

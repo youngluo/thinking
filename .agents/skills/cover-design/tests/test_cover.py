@@ -72,13 +72,12 @@ class CoverTests(unittest.TestCase):
             "eyebrow": "前端架构",
             "title": ["深入理解「RSC」"],
             "chips": [{"label": "RSC", "color": "#0070F3"}],
-            "canvas": {"top_bar": {}},
         }))
         result = build_pipeline(config, self.out)
         self.assertIn("python3 -B ", result["render_hint"])
         banner_xml = Path(result["banner_svg"]).read_text(encoding="utf-8")
         self.assertNotIn('dx="16"', banner_xml)
-        self.assertNotIn("url(#topBarGrad)", banner_xml)
+        self.assertNotIn("topBarGrad", banner_xml)
         self.assertIn("PingFang SC", banner_xml)
         self.assertIn('translate(84, 408)', banner_xml)
 
