@@ -25,7 +25,7 @@ rtk pnpm docs:build     # 先生成代码文档，再构建站点
 ```
 
 - 单个包测试：`rtk pnpm test --filter=@thinking/utils`（目前只有该包定义了 `test` 脚本）。
-- 代码检查与格式化使用 Oxc（`oxlint` / `oxfmt`）：`rtk pnpm lint`、`rtk pnpm fmt`、`rtk pnpm fmt:check`，并通过 husky + lint-staged 在提交时对 `*.{ts,tsx,js,jsx,mjs,cjs}` 生效。
+- 代码检查与格式化使用 Oxc（`oxlint` / `oxfmt`）：`rtk pnpm lint`、`rtk pnpm fmt`、`rtk pnpm fmt:check`，并通过 lefthook 在提交时对 `*.{ts,tsx,js,jsx,mjs,cjs}` 生效。
 
 ## 代码文档生成机制
 

@@ -12,7 +12,7 @@
     "fmt:check": "oxfmt --check",
     "lint": "oxlint",
     "preinstall": "npx only-allow pnpm",
-    "prepare": "husky",
+    "prepare": "lefthook install",
     "test": "turbo run test"
   },
   "commitlint": {
@@ -20,17 +20,10 @@
       "@commitlint/config-conventional"
     ]
   },
-  "lint-staged": {
-    "*.{ts,tsx,js,jsx,mjs,cjs}": [
-      "oxlint --fix",
-      "oxfmt --write"
-    ]
-  },
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
-    "husky": "^9.1.7",
-    "lint-staged": "^16.1.4",
+    "lefthook": "^2.3.3",
     "oxfmt": "^0.85.0",
     "oxlint": "^1.100.0",
     "tsx": "^4.0.0",
