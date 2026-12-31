@@ -26,10 +26,8 @@ const CONFIG_DIR = dirname(fileURLToPath(import.meta.url))
 loadEnv({ path: join(CONFIG_DIR, '.env.local') })
 
 const IS_PROD = process.env.NODE_ENV === 'production'
-const BASE_PATH = IS_PROD ? '/' : '/thinking/'
+const BASE_PATH = '/'
 const SEO = createSeoConfig(BASE_PATH)
-const UMAMI_SCRIPT_URL = process.env.DOCS_UMAMI_SCRIPT_URL
-const UMAMI_WEBSITE_ID = process.env.DOCS_UMAMI_WEBSITE_ID
 const INCLUDE_DRAFT = !IS_PROD
 const SIDEBAR_GROUP_ORDERS: Record<string, string[]> = {
   [EXPERIENCES_PATH]: [
@@ -89,13 +87,9 @@ export default defineConfig({
   icon: '/logo.svg',
   logo: '/logo.svg',
   logoText: SEO.siteTitle,
-  head: [
-    ...SEO.head,
-    ...(UMAMI_SCRIPT_URL && UMAMI_WEBSITE_ID
-      ? [`<script defer src="${UMAMI_SCRIPT_URL}" data-website-id="${UMAMI_WEBSITE_ID}"></script>`]
-      : []),
-  ],
+  head: SEO.head,
   route: {
+    cleanUrls: true,
     exclude: [
       'components/**',
       'config/**',

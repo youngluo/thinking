@@ -122,10 +122,7 @@ export const HomePage: FC = () => {
       'link' in firstInternalNav &&
       typeof firstInternalNav.link === 'string'
     ) {
-      const normalized =
-        firstInternalNav.link.endsWith('.html') || firstInternalNav.link.endsWith('/')
-          ? firstInternalNav.link
-          : `${firstInternalNav.link}.html`
+      const normalized = firstInternalNav.link.replace(/\/index\.html$/, '/').replace(/\.html$/, '')
 
       return withBase(normalized)
     }
@@ -133,10 +130,10 @@ export const HomePage: FC = () => {
     const firstExperiencePage = pages.find(page => page.routePath.startsWith('/experiences/'))
 
     if (firstExperiencePage) {
-      return withBase(`${firstExperiencePage.routePath}.html`)
+      return withBase(firstExperiencePage.routePath)
     }
 
-    return withBase('/experiences/架构/如何理解前端架构.html')
+    return withBase('/experiences/架构/如何理解前端架构')
   }, [navItems, pages])
 
   const latestArticles = useMemo(() => {
@@ -151,7 +148,7 @@ export const HomePage: FC = () => {
 
         return {
           title: page.title,
-          href: withBase(`${page.routePath}.html`),
+          href: withBase(page.routePath),
           category: getArticleCategory(page.routePath),
           isDraft: showDraftBadge && page.frontmatter.draft === true,
           ...createdAt,

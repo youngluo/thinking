@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thinking.youngluo.com/sitemap.xml
+Sitemap: https://youngluo.com/sitemap.xml

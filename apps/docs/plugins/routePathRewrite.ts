@@ -1,5 +1,5 @@
 import type { RspressPlugin } from '@rspress/core'
-import { dirname, extname, isAbsolute, join } from 'path'
+import { dirname, isAbsolute, join } from 'path'
 import { DOCS_ROOT, getWhitespaceMarkdownFiles, toPublicRoutePath, toRoutePath } from '../utils'
 
 type RoutePathRewriteOptions = {
@@ -37,13 +37,12 @@ function toPublicMarkdownUrl(url: string, filePath: string) {
       ? join(DOCS_ROOT, pathname)
       : join(dirname(filePath), pathname)
 
-    return `${toPublicRoutePath(toRoutePath(targetFile))}.html${search}${hash}`
+    return `${toPublicRoutePath(toRoutePath(targetFile))}${search}${hash}`
   }
 
-  const extension = extname(pathname)
-  const suffix = extension ? '' : '.html'
+  const normalizedPath = pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '')
 
-  return `${toPublicRoutePath(pathname)}${suffix}${search}${hash}`
+  return `${toPublicRoutePath(normalizedPath)}${search}${hash}`
 }
 
 export function pluginRoutePathRewrite(options: RoutePathRewriteOptions = {}): RspressPlugin {

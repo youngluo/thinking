@@ -106,5 +106,5 @@
 
   <!-- Footer line & domain -->
   <line x1="92" y1="504" x2="460" y2="504" stroke="#CBD5E1" stroke-width="1" />
-  <text x="92" y="544" class="mono" font-size="20" font-weight="500" fill="#64748B" letter-spacing="0.5">thinking.youngluo.com</text>
+  <text x="92" y="544" class="mono" font-size="20" font-weight="500" fill="#64748B" letter-spacing="0.5">youngluo.com</text>
 </svg>

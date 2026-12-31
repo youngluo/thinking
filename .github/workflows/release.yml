@@ -1,0 +1,119 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/utils/src/**/*.ts"
+      - "apps/docs/**"
+      - "package.json"
+      - "turbo.json"
+      - "pnpm-workspace.yaml"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      DOCS_GISCUS_CATEGORY_ID: ${{ vars.DOCS_GISCUS_CATEGORY_ID }}
+      DOCS_GISCUS_CATEGORY: ${{ vars.DOCS_GISCUS_CATEGORY }}
+      DOCS_GISCUS_REPO_ID: ${{ vars.DOCS_GISCUS_REPO_ID }}
+      DOCS_GISCUS_REPO: ${{ vars.DOCS_GISCUS_REPO }}
+    steps:
+      - name: Require the main branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo 'Release only from the main branch.' >&2
+          exit 1
+
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Build with rspress
+        run: pnpm docs:build
+
+      - name: Upload built site
+        uses: actions/upload-artifact@v7
+        with:
+          name: docs-build
+          path: apps/docs/doc_build
+          include-hidden-files: true
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://youngluo.com
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Download built site
+        uses: actions/download-artifact@v8
+        with:
+          name: docs-build
+          path: apps/docs/doc_build
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Deploy static output to Cloudflare Pages
+        id: deploy
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          packageManager: npm
+          wranglerVersion: '4'
+          command: >-
+            pages deploy apps/docs/doc_build
+            --project-name=boundary
+            --branch=main
+            --commit-hash="${{ github.sha }}"
+            --commit-dirty=false
+
+      - name: Confirm production deployment
+        env:
+          PROJECT_NAME: boundary
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          DEPLOYMENT_ID: ${{ steps.deploy.outputs.pages-deployment-id }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: node apps/docs/scripts/confirm-pages-deployment.mjs

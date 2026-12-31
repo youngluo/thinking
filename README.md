@@ -2,7 +2,7 @@
 
 聚焦前端架构、全栈工程、React、Vue、TypeScript 与 AI Agent 实践的技术知识库与工具代码库。
 
-在线阅读：[前端边界](https://thinking.youngluo.com)
+在线阅读：[前端边界](https://youngluo.com)
 
 ## 项目结构
 

@@ -1,6 +1,6 @@
 type HeadItem = string | [string, Record<string, string>]
 
-export const SITE_URL = 'https://thinking.youngluo.com'
+export const SITE_URL = 'https://youngluo.com'
 export const SITE_NAME = '前端边界'
 export const SITE_TAGLINE = '前端架构、全栈工程与 AI Agent 技术博客'
 export const SITE_DESCRIPTION =
@@ -89,15 +89,14 @@ export function getSiteUrl(siteOrigin: string, pathname = ''): string {
 }
 
 /**
- * 生成与 Rspress SSG 输出一致的页面绝对 URL（带 `.html` 后缀且已编码）。
+ * 生成与 Cloudflare Pages clean URLs 一致的页面绝对 URL（不带 `.html` 后缀且已编码）。
  */
 export function getRouteUrl(siteOrigin: string, routePath: string): string {
-  if (!routePath || routePath === '/') {
+  if (!routePath || routePath === '/' || routePath === '/index' || routePath === '/index.html') {
     return getSiteUrl(siteOrigin)
   }
 
-  const normalizedRoute =
-    routePath.endsWith('.html') || routePath.endsWith('/') ? routePath : `${routePath}.html`
+  const normalizedRoute = routePath.replace(/\/index\.html$/, '/').replace(/\.html$/, '')
 
   return getSiteUrl(siteOrigin, normalizedRoute)
 }

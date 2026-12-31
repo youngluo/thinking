@@ -20,8 +20,6 @@
       "dependsOn": ["^build"],
       "env": [
         "DOCS_GISCUS_CATEGORY_ID",
-        "DOCS_UMAMI_WEBSITE_ID",
-        "DOCS_UMAMI_SCRIPT_URL",
         "DOCS_GISCUS_CATEGORY",
         "DOCS_GISCUS_REPO_ID",
         "DOCS_GISCUS_REPO"
