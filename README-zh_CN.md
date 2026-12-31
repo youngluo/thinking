@@ -1,10 +1,10 @@
 <div align="center">
-  <h1><a href="https://youngluo.com">前端边界</a></h1>
+  <h2>前端边界</h2>
   <p>探索前端架构、全栈工程与 AI Agent 的技术边界。</p>
   <p>简体中文&nbsp;&nbsp;|&nbsp;&nbsp;<a href="README.md">English</a></p>
 </div>
 
-## 内容
+### 内容
 
 | 板块         | 涵盖主题                                                             | 目录                                             |
 | ------------ | -------------------------------------------------------------------- | ------------------------------------------------ |
@@ -12,7 +12,7 @@
 | **AI**       | AI 工程 · Agent · Pi Agent · DeepSeek Harness                        | [`apps/docs/ai`](apps/docs/ai)                   |
 | **代码实现** | 算法 · 数据结构 · 设计模式 · 函数式 · 工具函数                       | [`packages/utils`](packages/utils)               |
 
-## 常用命令
+### 常用命令
 
 ```bash
 pnpm docs:dev     # 本地文档站（http://localhost:3000/）
