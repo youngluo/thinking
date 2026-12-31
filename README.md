@@ -1,31 +1,36 @@
-# 前端边界
+<div align="center">
+  <a href="https://youngluo.com">
+    <img src="apps/docs/public/og.png" alt="前端边界 — 探索前端架构、全栈工程与 AI Agent 的技术边界" width="760" />
+  </a>
 
-聚焦前端架构、全栈工程、React、Vue、TypeScript 与 AI Agent 实践的技术知识库与工具代码库。
+  <p>
+    <a href="https://youngluo.com">在线阅读</a>
+    &nbsp;·&nbsp;
+    <a href="https://youngluo.com/rss.xml">RSS 订阅</a>
+    &nbsp;·&nbsp;
+    <a href="https://youngluo.com/llms.txt">llms.txt</a>
+  </p>
+</div>
 
-在线阅读：[前端边界](https://youngluo.com)
+---
 
-## 项目结构
+## 仓库结构
 
-| 路径 | 说明 |
-| --- | --- |
-| `apps/docs/` | Rspress 文档站点（`@thinking/docs`） |
-| `packages/utils/` | TypeScript 工具与算法代码库（`@thinking/utils`） |
-| `packages/rc/` | React 组件库（`@thinking/rc`） |
-| `images/` | 品牌视觉源文件（Logo 等） |
-
-## 技术栈
-
-- **Rspress** - 文档站点
-- **Turbo** - monorepo 构建流水线
-- **pnpm** - workspace 包管理
-- **TypeScript** - 示例代码与工具脚本
-- **D2** - 文档图表
+| 路径                                | 说明                                                                           |
+| ----------------------------------- | ------------------------------------------------------------------------------ |
+| [`apps/docs/`](apps/docs)           | Rspress 2 文档站点（`@thinking/docs`），涵盖前端架构、全栈工程与 AI Agent 笔记 |
+| [`packages/utils/`](packages/utils) | TypeScript 工具函数、数据结构、算法与设计模式实现（`@thinking/utils`）         |
+| [`packages/rc/`](packages/rc)       | React 组件库占位包（`@thinking/rc`）                                           |
 
 ## 常用命令
 
 ```bash
-rtk pnpm test           # 运行全部测试（turbo）
-rtk pnpm build          # 构建所有包（turbo）
-rtk pnpm docs:dev       # 启动 Rspress 文档开发服务器 + 代码文档 watch
-rtk pnpm docs:build     # 生成代码文档并构建 Rspress 站点
+pnpm install        # 安装 workspace 依赖并注册 Lefthook hooks
+pnpm docs:dev       # 启动本地文档站（http://localhost:3000/）+ 代码文档 watch
+pnpm docs:build     # 生成代码文档并构建 Rspress 静态站点
+pnpm test           # 运行全部单元测试
+pnpm build          # 构建所有包
+pnpm lint           # 运行 oxlint 检查
+pnpm fmt            # 使用 oxfmt 格式化代码
+pnpm fmt:check      # 检查代码格式
 ```
